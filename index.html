@@ -1,0 +1,2852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BizQuest ✦ your cozy lil' biz adventure</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #f4a7c3;
+    --pink-light: #fce8f3;
+    --pink-mid: #f7c5dc;
+    --lilac: #e8dff8;
+    --lilac-mid: #d4c4f4;
+    --lilac-dark: #a889e6;
+    --purple: #7c5cbf;
+    --green: #a8e6c6;
+    --green-dark: #3a9e72;
+    --yellow: #ffd97d;
+    --yellow-dark: #c8900a;
+    --text: #3d2563;
+    --text-soft: #8870b0;
+    --white: #ffffff;
+    --card-bg: #fffafd;
+    --body-bg: #fdf6ff;
+    --border: rgba(180, 140, 210, 0.25);
+    --shadow: 0 2px 12px rgba(160, 100, 200, 0.10);
+    --shadow-hover: 0 6px 24px rgba(160, 100, 200, 0.18);
+    --radius: 18px;
+    --radius-sm: 12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--body-bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 40px;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--white);
+    border-bottom: 1.5px solid var(--border);
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 16px rgba(160,100,200,0.07);
+  }
+  .logo {
+    font-family: 'Fredoka One', cursive;
+    font-size: 22px;
+    color: var(--purple);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .logo-sub {
+    font-family: 'Nunito', sans-serif;
+    font-size: 12px;
+    color: var(--text-soft);
+    font-weight: 400;
+  }
+  .header-xp {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .xp-bank {
+    background: linear-gradient(135deg, var(--lilac), var(--pink-light));
+    border: 1.5px solid var(--lilac-mid);
+    border-radius: 40px;
+    padding: 6px 16px;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--purple);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .xp-bank .star { font-size: 16px; }
+  .level-badge {
+    background: var(--purple);
+    color: white;
+    border-radius: 40px;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    gap: 6px;
+    padding: 16px 20px 0;
+    overflow-x: auto;
+  }
+  .tab-btn {
+    background: none;
+    border: 1.5px solid var(--border);
+    border-radius: 40px;
+    padding: 7px 18px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-soft);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.18s;
+  }
+  .tab-btn:hover { background: var(--lilac); border-color: var(--lilac-dark); color: var(--purple); }
+  .tab-btn.active {
+    background: var(--purple);
+    border-color: var(--purple);
+    color: white;
+  }
+
+  /* MAIN */
+  .main { padding: 18px 20px; max-width: 700px; margin: 0 auto; }
+
+  .tab-section { display: none; }
+  .tab-section.active { display: block; }
+
+  /* SECTION HEADERS */
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .section-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 20px;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* BUTTON */
+  .btn-pink {
+    background: var(--pink);
+    border: none;
+    border-radius: 40px;
+    padding: 9px 18px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.18s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-pink:hover { background: #e88fb5; transform: translateY(-1px); }
+
+  .btn-purple {
+    background: var(--purple);
+    border: none;
+    border-radius: 40px;
+    padding: 9px 18px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .btn-purple:hover { background: #6a4aab; transform: translateY(-1px); }
+
+  .btn-outline {
+    background: none;
+    border: 1.5px solid var(--border);
+    border-radius: 40px;
+    padding: 7px 14px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    color: var(--text-soft);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-outline:hover { border-color: var(--lilac-dark); color: var(--purple); background: var(--lilac); }
+
+  /* QUEST CARD */
+  .quest-card {
+    background: var(--card-bg);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: box-shadow 0.18s;
+  }
+  .quest-card:hover { box-shadow: var(--shadow-hover); }
+
+  .quest-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .quest-header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+  }
+  .expand-icon {
+    color: var(--text-soft);
+    font-size: 12px;
+    transition: transform 0.18s;
+    width: 16px;
+  }
+  .quest-card.open .expand-icon { transform: rotate(90deg); }
+  .quest-name {
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--text);
+  }
+  .quest-progress-pill {
+    background: var(--lilac);
+    border-radius: 20px;
+    padding: 2px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--purple);
+  }
+  .quest-delete {
+    background: none;
+    border: none;
+    color: var(--text-soft);
+    cursor: pointer;
+    font-size: 16px;
+    padding: 4px;
+    line-height: 1;
+    border-radius: 8px;
+    transition: all 0.15s;
+  }
+  .quest-delete:hover { color: #e24b4a; background: #fcebeb; }
+
+  .quest-archive-btn {
+    background: none;
+    border: none;
+    color: var(--text-soft);
+    cursor: pointer;
+    font-size: 15px;
+    padding: 4px;
+    line-height: 1;
+    border-radius: 8px;
+    transition: all 0.15s;
+  }
+  .quest-archive-btn:hover { background: var(--lilac); }
+
+  .progress-bar-wrap {
+    height: 4px;
+    background: var(--lilac);
+    margin: 0 16px;
+  }
+  .progress-bar-fill {
+    height: 4px;
+    background: linear-gradient(90deg, var(--lilac-dark), var(--pink));
+    border-radius: 2px;
+    transition: width 0.4s;
+  }
+
+  .task-list { padding: 10px 16px 14px; display: none; }
+  .quest-card.open .task-list { display: block; }
+
+  .task-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 6px;
+    transition: background 0.15s;
+    cursor: pointer;
+  }
+  .task-item:hover { background: var(--pink-light); }
+  .task-item.done { opacity: 0.55; }
+  .task-item.done .task-name { text-decoration: line-through; color: var(--text-soft); }
+
+  .task-check {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid var(--lilac-dark);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.18s;
+    background: white;
+  }
+  .task-item.done .task-check {
+    background: var(--lilac-dark);
+    border-color: var(--lilac-dark);
+  }
+  .task-check-inner { display: none; color: white; font-size: 13px; font-weight: 900; }
+  .task-item.done .task-check-inner { display: block; }
+
+  .task-name { flex: 1; font-size: 14px; font-weight: 600; }
+  .task-meta { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-soft); }
+  .task-time { display: flex; align-items: center; gap: 3px; }
+  .task-xp {
+    background: var(--yellow);
+    color: var(--yellow-dark);
+    border-radius: 20px;
+    padding: 2px 8px;
+    font-weight: 800;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+  }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(80, 40, 120, 0.22);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 28px;
+    width: 100%;
+    max-width: 440px;
+    box-shadow: 0 12px 48px rgba(120,60,180,0.18);
+    animation: modalIn 0.22s ease;
+  }
+  @keyframes modalIn {
+    from { transform: scale(0.94) translateY(10px); opacity: 0; }
+    to { transform: scale(1) translateY(0); opacity: 1; }
+  }
+  .modal-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 20px;
+    color: var(--purple);
+    margin-bottom: 18px;
+  }
+  .modal label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-soft);
+    margin-bottom: 5px;
+    margin-top: 14px;
+  }
+  .modal label:first-of-type { margin-top: 0; }
+  .modal input, .modal textarea, .modal select {
+    width: 100%;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--body-bg);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .modal input:focus, .modal textarea:focus, .modal select:focus {
+    border-color: var(--lilac-dark);
+  }
+  .modal textarea { height: 80px; resize: vertical; }
+  .modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    justify-content: flex-end;
+  }
+
+  /* XP TOAST */
+  .xp-toast {
+    position: fixed;
+    bottom: 28px;
+    right: 24px;
+    background: var(--yellow);
+    color: var(--yellow-dark);
+    border-radius: 40px;
+    padding: 10px 20px;
+    font-weight: 800;
+    font-size: 15px;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 6px 24px rgba(200, 144, 10, 0.3);
+    transform: translateY(80px);
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    pointer-events: none;
+  }
+  .xp-toast.show { transform: translateY(0); opacity: 1; }
+
+  /* REWARDS */
+  .rewards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 12px;
+    margin-top: 4px;
+  }
+  .reward-card {
+    background: var(--card-bg);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: all 0.18s;
+  }
+  .reward-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+  .reward-emoji { font-size: 30px; margin-bottom: 8px; }
+  .reward-name { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+  .reward-cost {
+    background: var(--yellow);
+    color: var(--yellow-dark);
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    margin-bottom: 10px;
+  }
+  .reward-card button:hover:not(:disabled) { background: var(--pink); color: white; }
+  .reward-card button:disabled { opacity: 0.4; cursor: not-allowed; }
+  .reward-redeem-btn {
+    width: 100%;
+    background: var(--pink-light);
+    border: 1.5px solid var(--pink);
+    border-radius: 40px;
+    padding: 6px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    color: #c0547e;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: block;
+  }
+  .reward-redeem-btn:hover:not(:disabled) { background: var(--pink); color: white; }
+  .reward-redeem-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* LEVELING */
+  .char-section {
+    background: var(--card-bg);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .char-level-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .char-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--lilac-dark), var(--pink));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    flex-shrink: 0;
+  }
+  .char-info { flex: 1; }
+  .char-name { font-family: 'Fredoka One', cursive; font-size: 18px; color: var(--text); margin-bottom: 2px; }
+  .char-level-tag { font-size: 12px; color: var(--text-soft); font-weight: 600; }
+  .xp-bar-wrap {
+    background: var(--lilac);
+    border-radius: 8px;
+    height: 10px;
+    width: 100%;
+    overflow: hidden;
+  }
+  .xp-bar-fill {
+    height: 10px;
+    background: linear-gradient(90deg, var(--lilac-dark), var(--pink));
+    border-radius: 8px;
+    transition: width 0.5s ease;
+  }
+  .xp-bar-label {
+    font-size: 11px;
+    color: var(--text-soft);
+    margin-top: 4px;
+    font-weight: 600;
+  }
+
+  .learning-log { }
+  .learning-item {
+    background: var(--card-bg);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+  .learning-type-badge {
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .badge-book { background: var(--green); color: var(--green-dark); }
+  .badge-video { background: var(--pink-mid); color: #b0396b; }
+  .badge-course { background: var(--yellow); color: var(--yellow-dark); }
+  .badge-podcast { background: var(--lilac); color: var(--purple); }
+  .learning-title { font-weight: 700; font-size: 13px; flex: 1; }
+  .learning-xp {
+    font-weight: 800;
+    font-size: 12px;
+    color: var(--purple);
+    white-space: nowrap;
+  }
+  .learning-date { font-size: 11px; color: var(--text-soft); }
+
+  /* Empty state */
+  .empty-state {
+    text-align: center;
+    padding: 36px 20px;
+    color: var(--text-soft);
+  }
+  .empty-state .empty-icon { font-size: 40px; margin-bottom: 10px; }
+  .empty-state p { font-size: 14px; }
+
+  /* Responsive */
+  @media (max-width: 480px) {
+    .main { padding: 14px 14px; }
+    .header { padding: 12px 14px; }
+    .logo-sub { display: none; }
+    .rewards-grid { grid-template-columns: 1fr 1fr; }
+  }
+  /* ARCHIVE */
+  .archive-month {
+    margin-bottom: 20px;
+  }
+  .archive-month-label {
+    font-family: 'Fredoka One', cursive;
+    font-size: 15px;
+    color: var(--text-soft);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .archive-quest-card {
+    background: var(--card-bg);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 8px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    opacity: 0.85;
+  }
+  .archive-quest-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .archive-quest-header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+  }
+  .archive-task-list { padding: 6px 16px 12px; display: none; }
+  .archive-quest-card.open .archive-task-list { display: block; }
+  .archive-quest-card.open .expand-icon { transform: rotate(90deg); }
+  .archive-task-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 0;
+    border-bottom: 0.5px solid var(--border);
+    font-size: 13px;
+  }
+  .archive-task-row:last-child { border-bottom: none; }
+  .archive-check { font-size: 14px; width: 20px; text-align: center; }
+  .archive-task-name { flex: 1; color: var(--text-soft); }
+  .archive-task-name.done-task { text-decoration: line-through; }
+  .archive-unarchive-btn {
+    background: none;
+    border: 1.5px solid var(--border);
+    border-radius: 40px;
+    padding: 3px 10px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-soft);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .archive-unarchive-btn:hover { border-color: var(--lilac-dark); color: var(--purple); background: var(--lilac); }
+
+  /* WATER PLANT TRACKER */
+  .water-card {
+    background: var(--card-bg);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+  .water-plant-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .water-plant-stage {
+    font-size: 52px;
+    line-height: 1;
+    flex-shrink: 0;
+    transition: all 0.4s;
+  }
+  .water-plant-name {
+    font-family: 'Fredoka One', cursive;
+    font-size: 16px;
+    color: var(--green-dark);
+    margin-bottom: 2px;
+  }
+  .water-plant-sub {
+    font-size: 12px;
+    color: var(--text-soft);
+    font-weight: 600;
+  }
+  .glass-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    background: white;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+    flex-shrink: 0;
+  }
+  .glass-btn.filled {
+    background: #a8e6c6;
+    border-color: #3a9e72;
+  }
+  .glass-btn:hover { transform: scale(1.15); }
+
+
+  .backlog-item {
+    background: var(--card-bg);
+    border: 1.5px solid var(--border);
+    border-left: 4px solid var(--lilac-dark);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    margin-bottom: 7px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.15s;
+  }
+  .backlog-item:hover { box-shadow: var(--shadow-hover); }
+  .backlog-item-name { flex: 1; font-weight: 700; font-size: 14px; }
+  .backlog-item-notes { font-size: 11px; color: var(--text-soft); margin-top: 2px; }
+  .backlog-move-btn {
+    background: var(--lilac);
+    border: none;
+    border-radius: 40px;
+    padding: 5px 12px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--purple);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s;
+  }
+  .backlog-move-btn:hover { background: var(--lilac-mid); }
+  .move-quest-option {
+    background: var(--body-bg);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 14px;
+    transition: all 0.15s;
+    text-align: left;
+    font-family: 'Nunito', sans-serif;
+    color: var(--text);
+  }
+  .move-quest-option:hover { background: var(--lilac); border-color: var(--lilac-dark); color: var(--purple); }
+
+
+  .task-timer {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-soft);
+    white-space: nowrap;
+  }
+  .task-timer.running { color: var(--purple); }
+  .timer-btn {
+    background: none;
+    border: 1.5px solid var(--border);
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    font-size: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+    flex-shrink: 0;
+  }
+  .timer-btn:hover { background: var(--lilac); border-color: var(--lilac-dark); }
+  .timer-btn.running { background: var(--lilac); border-color: var(--lilac-dark); color: var(--purple); }
+  .task-xp-edit {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+  }
+  .xp-edit-input {
+    width: 44px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 1px 4px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--yellow-dark);
+    background: var(--yellow);
+    text-align: center;
+    outline: none;
+  }
+  .xp-edit-input:focus { border-color: var(--lilac-dark); }
+
+
+  .twy-week-panel {
+    background: var(--card-bg);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+  .twy-week-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .twy-week-label {
+    font-family: 'Fredoka One', cursive;
+    font-size: 17px;
+    color: var(--text);
+    margin-right: 8px;
+  }
+  .twy-week-dates {
+    font-size: 12px;
+    color: var(--text-soft);
+    font-weight: 600;
+  }
+  .twy-nav-btn {
+    background: var(--lilac);
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    color: var(--purple);
+    font-weight: 700;
+    line-height: 1;
+    transition: background 0.15s;
+  }
+  .twy-nav-btn:hover { background: var(--lilac-mid); }
+
+  .habit-row {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .habit-color-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .habit-name-col { flex: 1; }
+  .habit-name-text { font-weight: 700; font-size: 14px; }
+  .habit-freq-text { font-size: 11px; color: var(--text-soft); margin-top: 1px; }
+  .habit-checks {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+  }
+  .habit-check-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    background: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 900;
+    color: white;
+    transition: all 0.15s;
+    flex-shrink: 0;
+  }
+  .habit-check-btn.checked { border-color: transparent; }
+  .habit-xp-chip {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--yellow-dark);
+    background: var(--yellow);
+    border-radius: 20px;
+    padding: 2px 8px;
+    white-space: nowrap;
+  }
+  .habit-delete-btn {
+    background: none;
+    border: none;
+    color: var(--text-soft);
+    cursor: pointer;
+    font-size: 13px;
+    padding: 2px 4px;
+    border-radius: 6px;
+    transition: all 0.15s;
+    line-height: 1;
+  }
+  .habit-delete-btn:hover { color: #e24b4a; background: #fcebeb; }
+
+  /* Overview grid */
+  .overview-habit-row { margin-bottom: 12px; }
+  .overview-habit-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .overview-weeks-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 3px;
+  }
+  .overview-week-cell {
+    height: 18px;
+    border-radius: 4px;
+    position: relative;
+    cursor: default;
+  }
+  .overview-week-cell-label {
+    font-size: 9px;
+    color: var(--text-soft);
+    text-align: center;
+    margin-top: 2px;
+  }
+
+  /* Color swatches */
+  .color-swatch {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2.5px solid transparent;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .color-swatch.active { border-color: var(--text); transform: scale(1.15); }
+
+  /* GIST SYNC */
+  .gist-btn {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 40px;
+    padding: 6px 12px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-soft);
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .gist-btn:hover { background: var(--lilac); border-color: var(--lilac-dark); color: var(--purple); }
+  .gist-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .gist-status {
+    font-size: 11px;
+    color: var(--text-soft);
+    text-align: center;
+    margin-top: 8px;
+    font-weight: 600;
+    min-height: 16px;
+  }
+  .gist-status.ok { color: var(--green-dark); }
+  .gist-status.err { color: #e24b4a; }
+
+  /* TEMPLATES */
+  .template-item {
+    background: white;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    margin-bottom: 7px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .template-item:hover { box-shadow: var(--shadow-hover); border-color: var(--lilac-dark); }
+  .template-item:last-child { margin-bottom: 0; }
+  .template-name { flex:1; font-weight: 700; font-size: 14px; color: var(--text); }
+  .template-meta { font-size: 11px; color: var(--text-soft); margin-top: 2px; }
+
+  /* DRAG AND DROP */
+  .drag-handle {
+    cursor: grab;
+    color: var(--text-soft);
+    font-size: 13px;
+    padding: 0 3px;
+    user-select: none;
+    flex-shrink: 0;
+    opacity: 0.4;
+    transition: opacity 0.15s;
+    line-height: 1;
+  }
+  .drag-handle:hover { opacity: 1; }
+  .drag-handle:active { cursor: grabbing; }
+  .quest-card.dragging { opacity: 0.35; transform: scale(0.98); }
+  .quest-card.drag-over { outline: 2.5px dashed var(--lilac-dark); outline-offset: 3px; background: var(--lilac); }
+  .task-item.dragging { opacity: 0.35; }
+  .task-item.drag-over { outline: 2px dashed var(--lilac-dark); outline-offset: 1px; border-radius: var(--radius-sm); background: var(--pink-light); }
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div>
+    <div class="logo">🌸 BizQuest</div>
+    <div class="logo-sub">✨ your cozy lil' biz adventure ✨</div>
+  </div>
+  <div class="header-xp">
+    <button class="gist-btn" id="gist-save-btn" onclick="gistSave()" title="Save to GitHub Gist">☁️ Save</button>
+    <button class="gist-btn" id="gist-load-btn" onclick="gistLoad()" title="Load from GitHub Gist">☁️ Load</button>
+    <div class="xp-bank">
+      <span class="star">⭐</span>
+      <span id="xp-display">0</span> XP
+      <span style="opacity:0.5; margin: 0 2px;">·</span>
+      <span style="font-size:11px; font-weight:600; color:var(--text-soft);">Total: <span id="xp-total-display">0</span></span>
+    </div>
+    <div class="level-badge">
+      <span>🧙‍♀️</span>
+      <span id="level-display">Lv 1</span>
+    </div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab-btn active" onclick="showTab('quests')">📋 Quest Board</button>
+  <button class="tab-btn" onclick="showTab('twelveweekyear')">🗓 12 Week Year</button>
+  <button class="tab-btn" onclick="showTab('rewards')">🎁 Rewards Shop</button>
+  <button class="tab-btn" onclick="showTab('levelup')">📚 Level Up</button>
+  <button class="tab-btn" onclick="showTab('archive')">📦 Archive</button>
+</div>
+
+<div class="main">
+
+  <!-- ---- QUESTS TAB ---- -->
+  <div id="tab-quests" class="tab-section active">
+    <div class="section-header">
+      <div class="section-title">📋 Quest Board</div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn-outline" onclick="toggleTemplates()">📋 Templates <span id="templates-count-pill" class="quest-progress-pill" style="display:none;margin-left:4px;"></span></button>
+        <button class="btn-pink" onclick="openNewQuestModal()">+ New Quest</button>
+      </div>
+    </div>
+
+    <!-- TEMPLATES SECTION -->
+    <div id="templates-body" style="display:none; margin-bottom:18px;">
+      <div style="background:var(--lilac);border-radius:var(--radius);padding:14px 16px;border:1.5px solid var(--lilac-mid);">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+          <div style="font-size:13px;font-weight:700;color:var(--purple);">Your saved templates — click to create a quest from one</div>
+        </div>
+        <div id="templates-list"></div>
+        <div id="templates-empty" style="font-size:13px;color:var(--text-soft);padding:6px 0;display:none;">No templates yet. Save any quest as a template using the 📋 button on it.</div>
+      </div>
+    </div>
+
+    <div id="quest-list"></div>
+    <div id="quest-empty" class="empty-state" style="display:none;">
+      <div class="empty-icon">🗺️</div>
+      <p>No quests yet! Add your first goal above<br>and let's break it into tiny wins.</p>
+    </div>
+    <div id="quest-total-time" style="display:none; text-align:right; margin-top:4px; font-size:12px; font-weight:700; color:var(--text-soft);"></div>
+
+    <!-- BACKLOG -->
+    <div style="margin-top:28px;">
+      <div class="section-header" style="cursor:pointer;" onclick="toggleBacklog()">
+        <div class="section-title" style="font-size:17px;">
+          <span id="backlog-expand-icon" style="font-size:12px; color:var(--text-soft); transition:transform 0.18s; display:inline-block;">▶</span>
+          🗄 Backlog
+          <span id="backlog-count-pill" class="quest-progress-pill" style="display:none;"></span>
+        </div>
+        <button class="btn-outline" onclick="event.stopPropagation(); openAddBacklogModal()">+ Add task</button>
+      </div>
+      <div id="backlog-body" style="display:none;">
+        <div id="backlog-list"></div>
+        <div id="backlog-empty" class="empty-state" style="display:none; padding:20px 0;">
+          <div class="empty-icon" style="font-size:28px;">🗄</div>
+          <p>Tasks you'll get to later live here.<br>Move them to a quest when you're ready.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ---- 12 WEEK YEAR TAB ---- -->
+  <div id="tab-twelveweekyear" class="tab-section">
+    <div class="section-header">
+      <div>
+        <div class="section-title">🗓 12 Week Year</div>
+        <div id="twy-range-label" style="font-size:12px;color:var(--text-soft);margin-top:2px;font-weight:600;"></div>
+      </div>
+      <button class="btn-pink" onclick="openNewHabitModal()">+ Add Habit</button>
+    </div>
+
+    <!-- Current week panel -->
+    <div class="twy-week-panel">
+      <div class="twy-week-header">
+        <div>
+          <span class="twy-week-label" id="twy-current-week-label">Week 1</span>
+          <span class="twy-week-dates" id="twy-current-week-dates"></span>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button class="twy-nav-btn" onclick="twyChangeWeek(-1)">‹</button>
+          <button class="twy-nav-btn" onclick="twyChangeWeek(1)">›</button>
+          <button class="btn-outline" style="padding:4px 10px;font-size:11px;" onclick="twyGoToCurrent()">Today</button>
+        </div>
+      </div>
+      <div id="twy-habits-list"></div>
+      <div id="twy-habits-empty" class="empty-state" style="display:none;padding:24px 0;">
+        <div class="empty-icon">🌱</div>
+        <p>No habits yet! Add something you want<br>to do multiple times this week.</p>
+      </div>
+    </div>
+
+    <!-- 12-week overview grid -->
+    <div style="margin-top:18px;">
+      <div class="section-title" style="font-size:16px;margin-bottom:12px;">📊 12-Week Overview</div>
+      <div id="twy-overview"></div>
+    </div>
+
+    <!-- WATER PLANT TRACKER -->
+    <div style="margin-top:24px;">
+      <div class="section-title" style="font-size:16px; margin-bottom:12px;">💧 Hydration Plant</div>
+      <div class="water-card">
+        <div class="water-plant-row">
+          <div class="water-plant-stage" id="plant-display">🌱</div>
+          <div style="flex:1;">
+            <div class="water-plant-name" id="plant-stage-name">Seedling</div>
+            <div class="water-plant-sub" id="plant-stage-sub">Keep drinking to grow!</div>
+            <div style="margin-top:8px;">
+              <div class="xp-bar-wrap">
+                <div class="xp-bar-fill" id="plant-progress-bar" style="width:0%; background: linear-gradient(90deg, #a8e6c6, #3a9e72);"></div>
+              </div>
+              <div style="font-size:11px; color:var(--text-soft); margin-top:3px; font-weight:600;" id="plant-progress-label"></div>
+            </div>
+          </div>
+          <div style="text-align:right; min-width:60px;">
+            <div style="font-size:11px; color:var(--text-soft); font-weight:600; margin-bottom:2px;">Daily goal</div>
+            <div style="display:flex; align-items:center; gap:4px; justify-content:flex-end;">
+              <button class="twy-nav-btn" style="width:24px;height:24px;font-size:14px;" onclick="changeWaterGoal(-1)">−</button>
+              <span style="font-weight:800; font-size:15px; color:var(--purple); min-width:16px; text-align:center;" id="water-goal-display">8</span>
+              <button class="twy-nav-btn" style="width:24px;height:24px;font-size:14px;" onclick="changeWaterGoal(1)">+</button>
+            </div>
+            <div style="font-size:10px; color:var(--text-soft); margin-top:2px;">glasses</div>
+          </div>
+        </div>
+
+        <!-- Today's glasses -->
+        <div style="margin-top:14px;">
+          <div style="font-size:12px; font-weight:700; color:var(--text-soft); margin-bottom:8px;">Today — tap to log a glass 💧</div>
+          <div id="water-glasses-row" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+        </div>
+
+        <!-- 12-week streak grid -->
+        <div style="margin-top:14px;">
+          <div style="font-size:12px; font-weight:700; color:var(--text-soft); margin-bottom:6px;">12-week streak — darker = goal hit 💚</div>
+          <div id="water-streak-grid" style="display:grid; grid-template-columns: repeat(12,1fr); gap:3px;"></div>
+          <div style="display:grid; grid-template-columns: repeat(12,1fr); gap:3px; margin-top:2px;" id="water-week-labels"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ---- REWARDS TAB ---- -->
+  <div id="tab-rewards" class="tab-section">
+    <div class="section-header">
+      <div class="section-title">🎁 Rewards Shop</div>
+      <button class="btn-pink" onclick="openAddRewardModal()">+ Add Reward</button>
+    </div>
+    <div id="rewards-grid" class="rewards-grid"></div>
+    <div id="rewards-empty" class="empty-state" style="display:none;">
+      <div class="empty-icon">🛍️</div>
+      <p>No rewards yet! Add treats you can<br>spend your hard-earned XP on.</p>
+    </div>
+    <div id="redeemed-section" style="margin-top:24px; display:none;">
+      <div class="section-title" style="font-size:16px; margin-bottom:12px;">✅ Already Redeemed</div>
+      <div id="redeemed-list"></div>
+    </div>
+  </div>
+  </div>
+
+  <!-- ---- LEVEL UP TAB ---- -->
+  <div id="tab-levelup" class="tab-section">
+    <div class="section-title" style="margin-bottom:14px;">📚 Level Up</div>
+
+    <!-- Character -->
+    <div class="char-section">
+      <div class="char-level-row">
+        <div class="char-avatar" id="char-avatar">🌱</div>
+        <div class="char-info">
+          <div class="char-name" id="char-name">Founding Founder</div>
+          <div class="char-level-tag" id="char-level-tag">Level 1 · Seedling</div>
+          <div style="margin-top:6px;">
+            <div class="xp-bar-wrap">
+              <div class="xp-bar-fill" id="lvl-bar-fill" style="width:0%"></div>
+            </div>
+            <div class="xp-bar-label" id="lvl-bar-label">0 / 100 learning XP to Level 2</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Log learning -->
+    <div class="section-header" style="margin-top:6px;">
+      <div class="section-title" style="font-size:16px;">📖 Log Learning</div>
+      <button class="btn-pink" onclick="openLogLearningModal()">+ Log</button>
+    </div>
+    <div id="learning-list"></div>
+    <div id="learning-empty" class="empty-state" style="display:none;">
+      <div class="empty-icon">🎓</div>
+      <p>Log a book, video, course, or podcast<br>to level up your character!</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- ========= MODALS ========= -->
+
+<!-- New Quest Modal -->
+<div class="modal-overlay" id="modal-quest">
+  <div class="modal">
+    <div class="modal-title">🗺️ New Quest</div>
+    <label>What's your goal?</label>
+    <input type="text" id="quest-name-input" placeholder="e.g. build my podcast repurposing workflow" maxlength="80">
+    <label>XP per task (default: 20)</label>
+    <input type="number" id="quest-xp-input" value="20" min="5" max="200" step="5">
+    <div class="modal-actions">
+      <button class="btn-outline" onclick="closeModal('modal-quest')">Cancel</button>
+      <button class="btn-purple" onclick="createQuest()">Create Quest ✨</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Task Modal -->
+<div class="modal-overlay" id="modal-task">
+  <div class="modal">
+    <div class="modal-title">➕ Add Task</div>
+    <label>Task name</label>
+    <input type="text" id="task-name-input" placeholder="e.g. Draft the intro paragraph" maxlength="100">
+    <label>XP reward</label>
+    <input type="number" id="task-xp-input" value="20" min="5" max="200" step="5">
+    <div class="modal-actions">
+      <button class="btn-outline" onclick="closeModal('modal-task')">Cancel</button>
+      <button class="btn-purple" onclick="addTask()">Add Task</button>
+    </div>
+    <input type="hidden" id="task-quest-id">
+  </div>
+</div>
+
+<!-- Add Reward Modal -->
+<div class="modal-overlay" id="modal-reward">
+  <div class="modal">
+    <div class="modal-title">🎁 Add Reward</div>
+    <label>Reward name</label>
+    <input type="text" id="reward-name-input" placeholder="e.g. Netflix binge night 🍿" maxlength="60">
+    <label>Emoji</label>
+    <input type="text" id="reward-emoji-input" placeholder="e.g. 🍕" maxlength="4" style="font-size:24px; text-align:center;">
+    <label>XP cost</label>
+    <input type="number" id="reward-cost-input" value="100" min="10" max="10000" step="10">
+    <div class="modal-actions">
+      <button class="btn-outline" onclick="closeModal('modal-reward')">Cancel</button>
+      <button class="btn-purple" onclick="addReward()">Add Reward 🎉</button>
+    </div>
+  </div>
+</div>
+
+<!-- Log Learning Modal -->
+<div class="modal-overlay" id="modal-learning">
+  <div class="modal">
+    <div class="modal-title">📖 Log Learning</div>
+    <label>Type</label>
+    <select id="learning-type-input">
+      <option value="book">📚 Book</option>
+      <option value="video">🎥 Video</option>
+      <option value="course">🎓 Course</option>
+      <option value="podcast">🎙️ Podcast</option>
+    </select>
+    <label>Title</label>
+    <input type="text" id="learning-title-input" placeholder="e.g. Building a StoryBrand" maxlength="80">
+    <label>XP to award</label>
+    <input type="number" id="learning-xp-input" value="50" min="10" max="500" step="10">
+    <div style="margin-top:12px; background: var(--lilac); border-radius: var(--radius-sm); padding:10px 12px; font-size:12px; color: var(--purple); font-weight:600;">
+      💡 Suggested: Book = 100 XP · Course = 200 XP · Video = 30 XP · Podcast = 50 XP
+    </div>
+    <div class="modal-actions">
+      <button class="btn-outline" onclick="closeModal('modal-learning')">Cancel</button>
+      <button class="btn-purple" onclick="logLearning()">Log it! 🎓</button>
+    </div>
+  </div>
+</div>
+
+  <!-- ---- ARCHIVE TAB ---- -->
+  <div id="tab-archive" class="tab-section">
+    <div class="section-title" style="margin-bottom:16px;">📦 Archive</div>
+    <div id="archive-list"></div>
+    <div id="archive-empty" class="empty-state" style="display:none;">
+      <div class="empty-icon">📦</div>
+      <p>No archived quests yet.<br>Hit the 📦 button on any quest to move it here.</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- Gist Setup Modal -->
+<div class="modal-overlay" id="modal-gist">
+  <div class="modal">
+    <div class="modal-title">☁️ GitHub Gist Sync</div>
+    <p style="font-size:13px;color:var(--text-soft);margin-bottom:14px;line-height:1.6;">
+      Your data will be saved to a private GitHub Gist. You only need to set this up once.
+    </p>
+    <label>GitHub Personal Access Token</label>
+    <input type="password" id="gist-token-input" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx">
+    <p style="font-size:11px;color:var(--text-soft);margin-top:6px;">
+      Get one at <strong>github.com → Settings → Developer settings → Personal access tokens → Tokens (classic)</strong>. Tick only the <strong>gist</strong> scope.
+    </p>
+    <label style="margin-top:14px;">Gist ID <span style="font-weight:400;">(leave blank to create a new one)</span></label>
+    <input type="text" id="gist-id-input" placeholder="e.g. a1b2c3d4e5f6...">
+    <div class="gist-status" id="gist-modal-status"></div>
+    <div class="modal-actions">
+      <button class="btn-outline" onclick="closeModal('modal-gist')">Cancel</button>
+      <button class="btn-purple" id="gist-modal-action-btn" onclick="gistAction()">Continue</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Backlog Task Modal -->
+<div class="modal-overlay" id="modal-backlog">
+  <div class="modal">
+    <div class="modal-title">🗄 Add to Backlog</div>
+    <label>Task name</label>
+    <input type="text" id="backlog-name-input" placeholder="e.g. Write case study for Joseph" maxlength="100">
+    <label>XP (optional)</label>
+    <input type="number" id="backlog-xp-input" value="20" min="1" max="999" step="5">
+    <label>Notes (optional)</label>
+    <input type="text" id="backlog-notes-input" placeholder="e.g. needs client approval first" maxlength="120">
+    <div class="modal-actions">
+      <button class="btn-outline" onclick="closeModal('modal-backlog')">Cancel</button>
+      <button class="btn-purple" onclick="addBacklogTask()">Add to Backlog</button>
+    </div>
+  </div>
+</div>
+
+<!-- Move to Quest Modal -->
+<div class="modal-overlay" id="modal-move-backlog">
+  <div class="modal">
+    <div class="modal-title">📋 Move to Quest</div>
+    <p style="font-size:13px; color:var(--text-soft); margin-bottom:14px;">Which quest should this task go into?</p>
+    <div id="move-backlog-quest-list" style="display:flex; flex-direction:column; gap:8px; max-height:260px; overflow-y:auto;"></div>
+    <div class="modal-actions" style="margin-top:16px;">
+      <button class="btn-outline" onclick="closeModal('modal-move-backlog')">Cancel</button>
+    </div>
+    <input type="hidden" id="move-backlog-task-id">
+  </div>
+</div>
+
+<!-- Redeem Confirm Modal -->
+<div class="modal-overlay" id="modal-redeem">
+  <div class="modal" style="text-align:center;">
+    <div style="font-size:40px; margin-bottom:8px;" id="redeem-modal-emoji">🎁</div>
+    <div class="modal-title" style="justify-content:center;" id="redeem-modal-name">Reward</div>
+    <p style="font-size:14px; color:var(--text-soft); margin-bottom:6px;">This will cost you</p>
+    <div style="font-size:22px; font-weight:800; color:var(--purple); margin-bottom:20px;" id="redeem-modal-cost">0 XP</div>
+    <div class="modal-actions" style="justify-content:center;">
+      <button class="btn-outline" onclick="closeModal('modal-redeem')">Cancel</button>
+      <button class="btn-purple" id="redeem-confirm-btn" onclick="confirmRedeem()">Yes, redeem it! 🎉</button>
+    </div>
+  </div>
+</div>
+
+<!-- New Habit Modal -->
+<div class="modal-overlay" id="modal-habit">
+  <div class="modal">
+    <div class="modal-title">🌱 New Habit</div>
+    <label>Habit name</label>
+    <input type="text" id="habit-name-input" placeholder="e.g. Record a podcast episode" maxlength="80">
+    <label>How many times per week?</label>
+    <div style="display:flex;align-items:center;gap:12px;margin-top:4px;">
+      <input type="range" id="habit-freq-slider" min="1" max="7" value="3" style="flex:1;" oninput="document.getElementById('habit-freq-val').textContent=this.value+'x'">
+      <span id="habit-freq-val" style="font-weight:800;font-size:16px;color:var(--purple);min-width:28px;">3x</span>
+    </div>
+    <label>XP per completion</label>
+    <input type="number" id="habit-xp-input" value="15" min="5" max="200" step="5">
+    <label>Category colour</label>
+    <div id="habit-color-picker" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
+      <button class="color-swatch active" data-color="#a889e6" style="background:#a889e6;" onclick="pickHabitColor(this)"></button>
+      <button class="color-swatch" data-color="#f4a7c3" style="background:#f4a7c3;" onclick="pickHabitColor(this)"></button>
+      <button class="color-swatch" data-color="#ffd97d" style="background:#ffd97d;" onclick="pickHabitColor(this)"></button>
+      <button class="color-swatch" data-color="#a8e6c6" style="background:#a8e6c6;" onclick="pickHabitColor(this)"></button>
+      <button class="color-swatch" data-color="#85b7eb" style="background:#85b7eb;" onclick="pickHabitColor(this)"></button>
+      <button class="color-swatch" data-color="#f0997b" style="background:#f0997b;" onclick="pickHabitColor(this)"></button>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-outline" onclick="closeModal('modal-habit')">Cancel</button>
+      <button class="btn-purple" onclick="addHabit()">Add Habit ✨</button>
+    </div>
+  </div>
+</div>
+
+<!-- XP Toast -->
+<div class="xp-toast" id="xp-toast">⭐ <span id="xp-toast-text">+20 XP!</span></div>
+
+<script>
+  // ========== STATE ==========
+  let state = {
+    xp: 0,
+    totalXpEarned: 0,
+    learningXp: 0,
+    quests: [],
+    archivedQuests: [],
+    rewards: [],
+    redeemedRewards: [],
+    learningLog: [],
+    habits: [],
+    habitLogs: {},
+    twyStartDate: null,
+    nextId: 1
+  };
+
+  const LEVEL_TIERS = [
+    { level: 1, name: 'Seedling', avatar: '🌱', xpNeeded: 100 },
+    { level: 2, name: 'Sprout', avatar: '🌿', xpNeeded: 250 },
+    { level: 3, name: 'Hustler', avatar: '🔥', xpNeeded: 500 },
+    { level: 4, name: 'Momentum Maker', avatar: '⚡', xpNeeded: 900 },
+    { level: 5, name: 'Power Player', avatar: '🚀', xpNeeded: 1500 },
+    { level: 6, name: 'Empire Builder', avatar: '👑', xpNeeded: 2500 },
+    { level: 7, name: 'Legendary Founder', avatar: '🌟', xpNeeded: Infinity }
+  ];
+
+  // ========== STORAGE ==========
+  function save() {
+    try { localStorage.setItem('bizquest_state', JSON.stringify(state)); } catch(e) {}
+  }
+  function load() {
+    try {
+      const s = localStorage.getItem('bizquest_state');
+      if (s) state = JSON.parse(s);
+    } catch(e) {}
+  }
+
+  // ========== TABS ==========
+  function showTab(tab) {
+    document.querySelectorAll('.tab-section').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById('tab-' + tab).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  // ========== MODALS ==========
+  function openModal(id) { document.getElementById(id).classList.add('open'); }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+  document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', e => { if (e.target === overlay) overlay.classList.remove('open'); });
+  });
+
+  function openNewQuestModal() {
+    document.getElementById('quest-name-input').value = '';
+    document.getElementById('quest-xp-input').value = 20;
+    openModal('modal-quest');
+    setTimeout(() => document.getElementById('quest-name-input').focus(), 100);
+  }
+  function openAddRewardModal() {
+    document.getElementById('reward-name-input').value = '';
+    document.getElementById('reward-emoji-input').value = '';
+    document.getElementById('reward-cost-input').value = 100;
+    openModal('modal-reward');
+    setTimeout(() => document.getElementById('reward-name-input').focus(), 100);
+  }
+  function openLogLearningModal() {
+    document.getElementById('learning-title-input').value = '';
+    document.getElementById('learning-xp-input').value = 50;
+    openModal('modal-learning');
+    setTimeout(() => document.getElementById('learning-title-input').focus(), 100);
+  }
+  function openAddTaskModal(questId) {
+    document.getElementById('task-name-input').value = '';
+    document.getElementById('task-xp-input').value = state.quests.find(q => q.id === questId)?.defaultXp || 20;
+    document.getElementById('task-quest-id').value = questId;
+    openModal('modal-task');
+    setTimeout(() => document.getElementById('task-name-input').focus(), 100);
+  }
+
+  // ========== QUESTS ==========
+  function createQuest() {
+    const name = document.getElementById('quest-name-input').value.trim();
+    if (!name) { alert('Give your quest a name!'); return; }
+    const xp = parseInt(document.getElementById('quest-xp-input').value) || 20;
+
+    const quest = {
+      id: state.nextId++,
+      name,
+      tasks: [],
+      defaultXp: xp,
+      open: true
+    };
+    state.quests.unshift(quest);
+    save();
+    closeModal('modal-quest');
+    renderQuests();
+  }
+
+  function editQuestName(id) {
+    const q = state.quests.find(q => q.id === id);
+    if (!q) return;
+    const el = document.getElementById('quest-name-' + id);
+    if (!el) return;
+    const input = document.createElement('input');
+    input.value = q.name;
+    input.style.cssText = 'font-family:inherit;font-size:15px;font-weight:800;color:var(--text);border:1.5px solid var(--lilac-dark);border-radius:8px;padding:2px 8px;outline:none;width:180px;background:var(--body-bg);';
+    el.replaceWith(input);
+    input.focus();
+    input.select();
+    const save_ = () => {
+      const newName = input.value.trim();
+      if (newName) q.name = newName;
+      save();
+      renderQuests();
+    };
+    input.addEventListener('blur', save_);
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); input.blur(); }
+      if (e.key === 'Escape') { input.value = q.name; input.blur(); }
+    });
+  }
+
+  function deleteQuest(id) {
+    if (!confirm('Remove this quest?')) return;
+    state.quests = state.quests.filter(q => q.id !== id);
+    save();
+    renderQuests();
+  }
+
+  function toggleQuestOpen(id) {
+    const q = state.quests.find(q => q.id === id);
+    if (q) q.open = !q.open;
+    save();
+    renderQuests();
+  }
+
+  function addTask() {
+    const name = document.getElementById('task-name-input').value.trim();
+    if (!name) { alert('Name the task!'); return; }
+    const questId = parseInt(document.getElementById('task-quest-id').value);
+    const q = state.quests.find(q => q.id === questId);
+    if (!q) return;
+    q.tasks.push({
+      id: state.nextId++,
+      name,
+      xp: parseInt(document.getElementById('task-xp-input').value) || 20,
+      done: false
+    });
+    save();
+    closeModal('modal-task');
+    renderQuests();
+  }
+
+  function toggleTask(questId, taskId) {
+    const q = state.quests.find(q => q.id === questId);
+    if (!q) return;
+    const t = q.tasks.find(t => t.id === taskId);
+    if (!t) return;
+    const wasUndone = !t.done;
+    t.done = !t.done;
+    if (wasUndone) {
+      state.xp += t.xp;
+      state.totalXpEarned = (state.totalXpEarned || 0) + t.xp;
+      showXpToast('+' + t.xp + ' XP!');
+    } else {
+      state.xp = Math.max(0, state.xp - t.xp);
+    }
+    save();
+    renderQuests();
+    updateXpDisplay();
+  }
+
+  function deleteTask(questId, taskId) {
+    const q = state.quests.find(q => q.id === questId);
+    if (!q) return;
+    const t = q.tasks.find(t => t.id === taskId);
+    if (t && t.done) state.xp = Math.max(0, state.xp - t.xp);
+    q.tasks = q.tasks.filter(t => t.id !== taskId);
+    save();
+    renderQuests();
+    updateXpDisplay();
+  }
+
+  function archiveQuest(id) {
+    const q = state.quests.find(q => q.id === id);
+    if (!q) return;
+    const now = new Date();
+    const monthKey = now.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+    state.archivedQuests = state.archivedQuests || [];
+    state.archivedQuests.unshift({ ...q, archivedMonth: monthKey, open: false });
+    state.quests = state.quests.filter(q => q.id !== id);
+    save();
+    renderQuests();
+    renderArchive();
+  }
+
+  function unarchiveQuest(id) {
+    const q = state.archivedQuests.find(q => q.id === id);
+    if (!q) return;
+    state.quests.unshift({ ...q, open: true });
+    state.archivedQuests = state.archivedQuests.filter(a => a.id !== id);
+    save();
+    renderQuests();
+    renderArchive();
+  }
+
+  function toggleArchiveOpen(id) {
+    const q = (state.archivedQuests || []).find(q => q.id === id);
+    if (q) q.open = !q.open;
+    save();
+    renderArchive();
+  }
+
+  function renderArchive() {
+    const list = document.getElementById('archive-list');
+    const empty = document.getElementById('archive-empty');
+    const archived = state.archivedQuests || [];
+    if (!archived.length) {
+      list.innerHTML = '';
+      empty.style.display = 'block';
+      return;
+    }
+    empty.style.display = 'none';
+    const byMonth = {};
+    archived.forEach(q => {
+      const m = q.archivedMonth || 'Earlier';
+      if (!byMonth[m]) byMonth[m] = [];
+      byMonth[m].push(q);
+    });
+    list.innerHTML = Object.entries(byMonth).map(([month, quests]) => `
+      <div class="archive-month">
+        <div class="archive-month-label">📅 ${month}</div>
+        ${quests.map(q => {
+          const done = q.tasks.filter(t => t.done).length;
+          const total = q.tasks.length;
+          const tasks = q.tasks.map(t => `
+            <div class="archive-task-row">
+              <span class="archive-check">${t.done ? '✓' : '○'}</span>
+              <span class="archive-task-name ${t.done ? 'done-task' : ''}">${escHtml(t.name)}</span>
+              <span style="font-size:11px; color:var(--text-soft);">⭐ ${t.xp}</span>
+            </div>
+          `).join('');
+          return `
+            <div class="archive-quest-card ${q.open ? 'open' : ''}">
+              <div class="archive-quest-header" onclick="toggleArchiveOpen(${q.id})">
+                <div class="archive-quest-header-left">
+                  <span class="expand-icon" style="color:var(--text-soft);font-size:12px;width:16px;transition:transform 0.18s;">▶</span>
+                  <span style="font-weight:800;font-size:14px;color:var(--text);">${escHtml(q.name)}</span>
+                  <span class="quest-progress-pill">${done}/${total}</span>
+                </div>
+                <button class="archive-unarchive-btn" onclick="event.stopPropagation(); unarchiveQuest(${q.id})">↩ Restore</button>
+              </div>
+              <div class="archive-task-list">${tasks || '<p style="font-size:13px;color:var(--text-soft);padding:4px 0;">No tasks in this quest.</p>'}</div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `).join('');
+  }
+
+  // ========== WATER PLANT TRACKER ==========
+  const PLANT_STAGES = [
+    { emoji: '🌱', name: 'Seedling',       sub: 'Just getting started!',         daysNeeded: 0   },
+    { emoji: '🪴', name: 'Potted Sprout',  sub: 'Growing nicely!',                daysNeeded: 5   },
+    { emoji: '🌿', name: 'Leafy Green',    sub: 'Looking lush!',                  daysNeeded: 12  },
+    { emoji: '🌸', name: 'Flowering',      sub: 'You\'re blooming!',              daysNeeded: 22  },
+    { emoji: '🌺', name: 'In Full Bloom',  sub: 'Beautiful consistency!',         daysNeeded: 35  },
+    { emoji: '🌳', name: 'Mighty Tree',    sub: 'Absolutely thriving!',           daysNeeded: 50  },
+    { emoji: '🌲', name: 'Evergreen',      sub: 'Legendary hydration! 💚',       daysNeeded: 70  },
+  ];
+
+  function localDateStr(d) {
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  function waterTodayKey() {
+    return 'water_' + localDateStr(new Date());
+  }
+
+  function waterWeekKey(weekNum) {
+    return 'waterweek_' + weekNum;
+  }
+
+  function getWaterState() {
+    if (!state.water) state.water = { goal: 8, logs: {} };
+    if (!state.water.logs) state.water.logs = {};
+    return state.water;
+  }
+
+  function todayGlasses() {
+    return getWaterState().logs[waterTodayKey()] || 0;
+  }
+
+  function waterGoalHitDays() {
+    const w = getWaterState();
+    return Object.values(w.logs).filter(v => v >= w.goal).length;
+  }
+
+  function getPlantStage(daysHit) {
+    let stage = PLANT_STAGES[0];
+    for (const s of PLANT_STAGES) {
+      if (daysHit >= s.daysNeeded) stage = s;
+    }
+    return stage;
+  }
+
+  function changeWaterGoal(delta) {
+    const w = getWaterState();
+    w.goal = Math.min(20, Math.max(1, (w.goal || 8) + delta));
+    save();
+    renderWater();
+  }
+
+  function tapGlass(index) {
+    const w = getWaterState();
+    const key = waterTodayKey();
+    const current = w.logs[key] || 0;
+    // Tap filled = remove one, tap empty = add one
+    if (index < current) {
+      w.logs[key] = index; // shrink to tapped position
+    } else {
+      w.logs[key] = index + 1;
+    }
+    save();
+    renderWater();
+  }
+
+  function renderWater() {
+    twyInit();
+    const w = getWaterState();
+    const goal = w.goal || 8;
+    const today = todayGlasses();
+    const daysHit = waterGoalHitDays();
+    const stage = getPlantStage(daysHit);
+    const nextStage = PLANT_STAGES.find(s => s.daysNeeded > daysHit);
+
+    // Plant display
+    document.getElementById('plant-display').textContent = stage.emoji;
+    document.getElementById('plant-stage-name').textContent = stage.name;
+    document.getElementById('plant-stage-sub').textContent = stage.sub;
+    document.getElementById('water-goal-display').textContent = goal;
+
+    // Progress to next stage
+    if (nextStage) {
+      const pct = Math.round((daysHit / nextStage.daysNeeded) * 100);
+      document.getElementById('plant-progress-bar').style.width = pct + '%';
+      document.getElementById('plant-progress-label').textContent =
+        `${daysHit} days hit · ${nextStage.daysNeeded - daysHit} more to become ${nextStage.name} ${nextStage.emoji}`;
+    } else {
+      document.getElementById('plant-progress-bar').style.width = '100%';
+      document.getElementById('plant-progress-label').textContent = 'Max stage reached! 🌲';
+    }
+
+    // Today's glasses
+    const glassRow = document.getElementById('water-glasses-row');
+    glassRow.innerHTML = Array.from({ length: goal }, (_, i) => `
+      <button class="glass-btn ${i < today ? 'filled' : ''}" onclick="tapGlass(${i})" title="${i < today ? 'Click to remove' : 'Log a glass'}">
+        ${i < today ? '💧' : '○'}
+      </button>
+    `).join('') + `<span style="font-size:13px;font-weight:800;color:var(--green-dark);align-self:center;margin-left:4px;">${today}/${goal}</span>`;
+
+    // 12-week streak grid
+    const curWeek = twyCurrentWeekNum();
+    const grid = document.getElementById('water-streak-grid');
+    const labels = document.getElementById('water-week-labels');
+    grid.innerHTML = Array.from({ length: 12 }, (_, wi) => {
+      const wn = wi + 1;
+      const weekStart = twyGetWeekStart(wn);
+      let daysHitThisWeek = 0, totalDays = 0;
+      for (let d = 0; d < 7; d++) {
+        const day = new Date(weekStart);
+        day.setDate(weekStart.getDate() + d);
+        const key = 'water_' + localDateStr(day);
+        if (day <= new Date()) {
+          totalDays++;
+          if ((w.logs[key] || 0) >= goal) daysHitThisWeek++;
+        }
+      }
+      const pct = totalDays ? daysHitThisWeek / totalDays : 0;
+      const isFuture = wn > curWeek;
+      const bg = isFuture ? '#e8dff8' : pct === 0 ? '#f0f0f0' : pct < 0.5 ? '#c0dd97' : pct < 1 ? '#639922' : '#3a9e72';
+      const op = isFuture ? '0.3' : '1';
+      return `<div style="height:18px;border-radius:4px;background:${bg};opacity:${op};" title="Week ${wn}: ${daysHitThisWeek}/${totalDays} days"></div>`;
+    }).join('');
+    labels.innerHTML = Array.from({ length: 12 }, (_, i) =>
+      `<div style="font-size:9px;color:var(--text-soft);text-align:center;">W${i+1}</div>`).join('');
+  }
+
+  // ========== GITHUB GIST SYNC ==========
+  const GIST_FILENAME = 'bizquest_data.json';
+  let gistPendingAction = null; // 'save' or 'load'
+
+  function gistGetCreds() {
+    return {
+      token: localStorage.getItem('bizquest_gist_token') || '',
+      gistId: localStorage.getItem('bizquest_gist_id') || ''
+    };
+  }
+
+  function gistSetCreds(token, gistId) {
+    localStorage.setItem('bizquest_gist_token', token);
+    if (gistId) localStorage.setItem('bizquest_gist_id', gistId);
+  }
+
+  function gistSave() {
+    const { token, gistId } = gistGetCreds();
+    if (!token) {
+      gistPendingAction = 'save';
+      openGistModal();
+      return;
+    }
+    performGistSave(token, gistId);
+  }
+
+  function gistLoad() {
+    const { token, gistId } = gistGetCreds();
+    if (!token || !gistId) {
+      gistPendingAction = 'load';
+      openGistModal();
+      return;
+    }
+    performGistLoad(token, gistId);
+  }
+
+  function openGistModal() {
+    const { token, gistId } = gistGetCreds();
+    document.getElementById('gist-token-input').value = token;
+    document.getElementById('gist-id-input').value = gistId;
+    document.getElementById('gist-modal-status').textContent = '';
+    document.getElementById('gist-modal-action-btn').textContent =
+      gistPendingAction === 'save' ? '💾 Save to Gist' : '📥 Load from Gist';
+    openModal('modal-gist');
+  }
+
+  async function gistAction() {
+    const token = document.getElementById('gist-token-input').value.trim();
+    const gistId = document.getElementById('gist-id-input').value.trim();
+    const statusEl = document.getElementById('gist-modal-status');
+    if (!token) { statusEl.textContent = 'Please enter your token.'; statusEl.className = 'gist-status err'; return; }
+    gistSetCreds(token, gistId);
+    statusEl.textContent = gistPendingAction === 'save' ? 'Saving...' : 'Loading...';
+    statusEl.className = 'gist-status';
+    document.getElementById('gist-modal-action-btn').disabled = true;
+    if (gistPendingAction === 'save') {
+      const newId = await performGistSave(token, gistId, statusEl);
+      if (newId) {
+        gistSetCreds(token, newId);
+        document.getElementById('gist-id-input').value = newId;
+      }
+    } else {
+      const ok = await performGistLoad(token, gistId, statusEl);
+      if (ok) setTimeout(() => closeModal('modal-gist'), 1200);
+    }
+    document.getElementById('gist-modal-action-btn').disabled = false;
+  }
+
+  async function performGistSave(token, gistId, statusEl) {
+    const btn = document.getElementById('gist-save-btn');
+    btn.disabled = true;
+    btn.textContent = '☁️ Saving...';
+    try {
+      const body = {
+        description: 'BizQuest data backup',
+        public: false,
+        files: { [GIST_FILENAME]: { content: JSON.stringify(state, null, 2) } }
+      };
+      const url = gistId
+        ? `https://api.github.com/gists/${gistId}`
+        : 'https://api.github.com/gists';
+      const method = gistId ? 'PATCH' : 'POST';
+      const res = await fetch(url, {
+        method,
+        headers: { 'Authorization': `token ${token}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+      if (!res.ok) throw new Error('GitHub API error ' + res.status);
+      const data = await res.json();
+      const newId = data.id;
+      gistSetCreds(token, newId);
+      btn.textContent = '☁️ Saved ✓';
+      if (statusEl) { statusEl.textContent = `Saved! Gist ID: ${newId}`; statusEl.className = 'gist-status ok'; }
+      setTimeout(() => { btn.textContent = '☁️ Save'; btn.disabled = false; }, 2000);
+      return newId;
+    } catch(e) {
+      btn.textContent = '☁️ Save';
+      btn.disabled = false;
+      if (statusEl) { statusEl.textContent = 'Error: ' + e.message; statusEl.className = 'gist-status err'; }
+      else showXpToast('Save failed ❌');
+      return null;
+    }
+  }
+
+  async function performGistLoad(token, gistId, statusEl) {
+    if (!gistId) {
+      if (statusEl) { statusEl.textContent = 'Enter a Gist ID to load from.'; statusEl.className = 'gist-status err'; }
+      return false;
+    }
+    const btn = document.getElementById('gist-load-btn');
+    btn.disabled = true;
+    btn.textContent = '☁️ Loading...';
+    try {
+      const res = await fetch(`https://api.github.com/gists/${gistId}`, {
+        headers: { 'Authorization': `token ${token}` }
+      });
+      if (!res.ok) throw new Error('GitHub API error ' + res.status);
+      const data = await res.json();
+      const content = data.files[GIST_FILENAME]?.content;
+      if (!content) throw new Error('No BizQuest data found in this Gist.');
+      const loaded = JSON.parse(content);
+      Object.assign(state, loaded);
+      save();
+      renderQuests();
+      renderTemplates();
+      renderBacklog();
+      renderRewards();
+      renderLearning();
+      renderArchive();
+      renderTwy();
+      renderWater();
+      updateXpDisplay();
+      btn.textContent = '☁️ Loaded ✓';
+      if (statusEl) { statusEl.textContent = 'Data loaded successfully!'; statusEl.className = 'gist-status ok'; }
+      setTimeout(() => { btn.textContent = '☁️ Load'; btn.disabled = false; }, 2000);
+      return true;
+    } catch(e) {
+      btn.textContent = '☁️ Load';
+      btn.disabled = false;
+      if (statusEl) { statusEl.textContent = 'Error: ' + e.message; statusEl.className = 'gist-status err'; }
+      else showXpToast('Load failed ❌');
+      return false;
+    }
+  }
+
+  // ========== TEMPLATES ==========
+  let templatesOpen = false;
+
+  function toggleTemplates() {
+    templatesOpen = !templatesOpen;
+    document.getElementById('templates-body').style.display = templatesOpen ? 'block' : 'none';
+    renderTemplates();
+  }
+
+  function saveAsTemplate(questId) {
+    const q = state.quests.find(q => q.id === questId);
+    if (!q) return;
+    if (!state.templates) state.templates = [];
+    // Check if already saved
+    const exists = state.templates.find(t => t.name === q.name);
+    if (exists) {
+      if (!confirm(`A template called "${q.name}" already exists. Replace it?`)) return;
+      state.templates = state.templates.filter(t => t.name !== q.name);
+    }
+    state.templates.push({
+      id: state.nextId++,
+      name: q.name,
+      defaultXp: q.defaultXp || 20,
+      tasks: q.tasks.map(t => ({ name: t.name, xp: t.xp }))
+    });
+    save();
+    renderTemplates();
+    if (!templatesOpen) toggleTemplates();
+    showXpToast('Template saved! 📋');
+  }
+
+  function createFromTemplate(templateId) {
+    const tmpl = (state.templates || []).find(t => t.id === templateId);
+    if (!tmpl) return;
+    const quest = {
+      id: state.nextId++,
+      name: tmpl.name,
+      tasks: tmpl.tasks.map(t => ({ id: state.nextId++, name: t.name, xp: t.xp, done: false })),
+      defaultXp: tmpl.defaultXp,
+      open: true
+    };
+    state.quests.unshift(quest);
+    save();
+    renderQuests();
+    showXpToast('Quest created! 🗺️');
+  }
+
+  function deleteTemplate(id) {
+    state.templates = (state.templates || []).filter(t => t.id !== id);
+    save();
+    renderTemplates();
+  }
+
+  function renderTemplates() {
+    const list = document.getElementById('templates-list');
+    const empty = document.getElementById('templates-empty');
+    const pill = document.getElementById('templates-count-pill');
+    const templates = state.templates || [];
+    pill.style.display = templates.length ? 'inline-flex' : 'none';
+    pill.textContent = templates.length;
+    if (!templates.length) {
+      list.innerHTML = '';
+      empty.style.display = 'block';
+      return;
+    }
+    empty.style.display = 'none';
+    list.innerHTML = templates.map(t => `
+      <div class="template-item" onclick="createFromTemplate(${t.id})">
+        <div style="flex:1;">
+          <div class="template-name">📋 ${escHtml(t.name)}</div>
+          <div class="template-meta">${t.tasks.length} task${t.tasks.length !== 1 ? 's' : ''} · click to create a fresh quest</div>
+        </div>
+        <button class="quest-delete" style="font-size:13px;" onclick="event.stopPropagation(); deleteTemplate(${t.id})">🗑</button>
+      </div>
+    `).join('');
+  }
+
+  // ========== DRAG AND DROP ==========
+  let dragQuestId = null;
+  let dragTaskQuestId = null;
+  let dragTaskId = null;
+
+  // --- QUEST DRAG ---
+  function dragQuestStart(e, questId) {
+    dragQuestId = questId;
+    e.dataTransfer.effectAllowed = 'move';
+    setTimeout(() => e.target.closest('.quest-card').classList.add('dragging'), 0);
+  }
+  function dragQuestOver(e) {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'move';
+    e.currentTarget.classList.add('drag-over');
+  }
+  function dragQuestLeave(e) {
+    e.currentTarget.classList.remove('drag-over');
+  }
+  function dragQuestEnd(e) {
+    document.querySelectorAll('.quest-card').forEach(el => {
+      el.classList.remove('dragging', 'drag-over');
+    });
+  }
+  function dragQuestDrop(e, targetQuestId) {
+    e.preventDefault();
+    e.currentTarget.classList.remove('drag-over');
+    if (dragQuestId === null || dragQuestId === targetQuestId) return;
+    const fromIdx = state.quests.findIndex(q => q.id === dragQuestId);
+    const toIdx = state.quests.findIndex(q => q.id === targetQuestId);
+    if (fromIdx === -1 || toIdx === -1) return;
+    const [moved] = state.quests.splice(fromIdx, 1);
+    state.quests.splice(toIdx, 0, moved);
+    dragQuestId = null;
+    save();
+    renderQuests();
+  }
+
+  // --- TASK DRAG ---
+  function dragTaskStart(e, questId, taskId) {
+    dragTaskQuestId = questId;
+    dragTaskId = taskId;
+    e.dataTransfer.effectAllowed = 'move';
+    e.stopPropagation();
+    setTimeout(() => e.target.closest('.task-item').classList.add('dragging'), 0);
+  }
+  function dragTaskOver(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    e.dataTransfer.dropEffect = 'move';
+    e.currentTarget.classList.add('drag-over');
+  }
+  function dragTaskLeave(e) {
+    e.currentTarget.classList.remove('drag-over');
+  }
+  function dragTaskEnd(e) {
+    document.querySelectorAll('.task-item').forEach(el => {
+      el.classList.remove('dragging', 'drag-over');
+    });
+  }
+  function dragTaskDrop(e, questId, targetTaskId) {
+    e.preventDefault();
+    e.stopPropagation();
+    e.currentTarget.classList.remove('drag-over');
+    if (dragTaskId === null || dragTaskId === targetTaskId) return;
+    if (dragTaskQuestId !== questId) return; // only within same quest for now
+    const q = state.quests.find(q => q.id === questId);
+    if (!q) return;
+    const fromIdx = q.tasks.findIndex(t => t.id === dragTaskId);
+    const toIdx = q.tasks.findIndex(t => t.id === targetTaskId);
+    if (fromIdx === -1 || toIdx === -1) return;
+    const [moved] = q.tasks.splice(fromIdx, 1);
+    q.tasks.splice(toIdx, 0, moved);
+    dragTaskId = null;
+    dragTaskQuestId = null;
+    save();
+    renderQuests();
+  }
+
+  // ========== BACKLOG ==========
+  function openAddBacklogModal() {
+    document.getElementById('backlog-name-input').value = '';
+    document.getElementById('backlog-xp-input').value = 20;
+    document.getElementById('backlog-notes-input').value = '';
+    openModal('modal-backlog');
+    setTimeout(() => document.getElementById('backlog-name-input').focus(), 100);
+  }
+
+  function addBacklogTask() {
+    const name = document.getElementById('backlog-name-input').value.trim();
+    if (!name) { alert('Give the task a name!'); return; }
+    const xp = parseInt(document.getElementById('backlog-xp-input').value) || 20;
+    const notes = document.getElementById('backlog-notes-input').value.trim();
+    if (!state.backlog) state.backlog = [];
+    state.backlog.push({ id: state.nextId++, name, xp, notes });
+    save();
+    closeModal('modal-backlog');
+    renderBacklog();
+  }
+
+  function deleteBacklogTask(id) {
+    state.backlog = (state.backlog || []).filter(t => t.id !== id);
+    save();
+    renderBacklog();
+  }
+
+  function openMoveBacklogModal(taskId) {
+    document.getElementById('move-backlog-task-id').value = taskId;
+    const questList = document.getElementById('move-backlog-quest-list');
+    if (!state.quests.length) {
+      questList.innerHTML = '<p style="font-size:13px;color:var(--text-soft);">No quests yet — create one first!</p>';
+    } else {
+      questList.innerHTML = state.quests.map(q => `
+        <button class="move-quest-option" onclick="moveBacklogToQuest(${taskId}, ${q.id})">
+          📋 ${escHtml(q.name)}
+        </button>
+      `).join('');
+    }
+    openModal('modal-move-backlog');
+  }
+
+  function moveBacklogToQuest(taskId, questId) {
+    const task = (state.backlog || []).find(t => t.id === taskId);
+    const quest = state.quests.find(q => q.id === questId);
+    if (!task || !quest) return;
+    quest.tasks.push({ id: state.nextId++, name: task.name, xp: task.xp, done: false });
+    state.backlog = state.backlog.filter(t => t.id !== taskId);
+    quest.open = true;
+    save();
+    closeModal('modal-move-backlog');
+    renderBacklog();
+    renderQuests();
+    showXpToast('Moved to quest! 📋');
+  }
+
+  function moveTaskToBacklog(questId, taskId) {
+    const q = state.quests.find(q => q.id === questId);
+    if (!q) return;
+    const t = q.tasks.find(t => t.id === taskId);
+    if (!t) return;
+    if (t.done) state.xp = Math.max(0, state.xp - t.xp);
+    if (!state.backlog) state.backlog = [];
+    state.backlog.push({ id: state.nextId++, name: t.name, xp: t.xp, notes: '' });
+    q.tasks = q.tasks.filter(t => t.id !== taskId);
+    save();
+    renderQuests();
+    renderBacklog();
+    updateXpDisplay();
+    showXpToast('Moved to backlog! 🗄');
+  }
+
+  let backlogOpen = false;
+
+  function toggleBacklog() {
+    backlogOpen = !backlogOpen;
+    document.getElementById('backlog-body').style.display = backlogOpen ? 'block' : 'none';
+    document.getElementById('backlog-expand-icon').style.transform = backlogOpen ? 'rotate(90deg)' : 'rotate(0deg)';
+  }
+
+  function renderBacklog() {
+    const list = document.getElementById('backlog-list');
+    const empty = document.getElementById('backlog-empty');
+    const pill = document.getElementById('backlog-count-pill');
+    const backlog = state.backlog || [];
+
+    // Update count pill
+    if (backlog.length) {
+      pill.style.display = 'inline-flex';
+      pill.textContent = backlog.length;
+    } else {
+      pill.style.display = 'none';
+    }
+
+    if (!backlog.length) {
+      list.innerHTML = '';
+      empty.style.display = backlogOpen ? 'block' : 'none';
+      return;
+    }
+    empty.style.display = 'none';
+    list.innerHTML = backlog.map(t => `
+      <div class="backlog-item">
+        <div style="flex:1;">
+          <div class="backlog-item-name">${escHtml(t.name)}</div>
+          ${t.notes ? `<div class="backlog-item-notes">💬 ${escHtml(t.notes)}</div>` : ''}
+        </div>
+        <span class="task-xp" style="white-space:nowrap;">⭐ ${t.xp}</span>
+        <button class="backlog-move-btn" onclick="openMoveBacklogModal(${t.id})">→ Move</button>
+        <button class="quest-delete" style="font-size:13px;" onclick="deleteBacklogTask(${t.id})">🗑</button>
+      </div>
+    `).join('');
+  }
+
+  // ========== TASK TIMERS ==========
+  // state.timers[taskId] = { elapsed: seconds, startedAt: timestamp|null }
+  // startedAt is non-null when running; elapsed is the accumulated time before current run
+  // This way timers survive re-renders and even file close/reopen
+
+  function timerElapsed(taskId) {
+    if (!state.timers) state.timers = {};
+    const t = state.timers[taskId];
+    if (!t) return 0;
+    if (t.startedAt) return t.elapsed + Math.floor((Date.now() - t.startedAt) / 1000);
+    return t.elapsed;
+  }
+
+  function timerRunning(taskId) {
+    if (!state.timers) return false;
+    const t = state.timers[taskId];
+    return !!(t && t.startedAt);
+  }
+
+  function toggleTimer(questId, taskId) {
+    if (!state.timers) state.timers = {};
+    if (!state.timers[taskId]) state.timers[taskId] = { elapsed: 0, startedAt: null };
+    const t = state.timers[taskId];
+    if (t.startedAt) {
+      // Pause: accumulate elapsed
+      t.elapsed += Math.floor((Date.now() - t.startedAt) / 1000);
+      t.startedAt = null;
+    } else {
+      // Start
+      t.startedAt = Date.now();
+    }
+    save();
+    updateTimerDisplay(taskId);
+    // Re-render just the button state without full renderQuests
+    const btn = document.getElementById('timer-btn-' + taskId);
+    const wrap = document.getElementById('timer-wrap-' + taskId);
+    if (btn) btn.textContent = t.startedAt ? '⏸' : '▶';
+    if (wrap) wrap.className = 'task-timer' + (t.startedAt ? ' running' : '');
+  }
+
+  function resetTimer(questId, taskId) {
+    if (!state.timers) state.timers = {};
+    state.timers[taskId] = { elapsed: 0, startedAt: null };
+    save();
+    updateTimerDisplay(taskId);
+    renderQuests();
+  }
+
+  function updateTimerDisplay(taskId) {
+    const el = document.getElementById('timer-display-' + taskId);
+    if (el) el.textContent = formatTimer(timerElapsed(taskId));
+  }
+
+  function formatTimer(secs) {
+    const h = Math.floor(secs / 3600);
+    const m = Math.floor((secs % 3600) / 60);
+    const s = secs % 60;
+    if (h > 0) return `${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  }
+
+  // Single global tick that updates all running timers every second
+  setInterval(() => {
+    if (!state.timers) return;
+    Object.keys(state.timers).forEach(taskId => {
+      if (state.timers[taskId].startedAt) updateTimerDisplay(parseInt(taskId));
+    });
+  }, 1000);
+
+  function duplicateTask(questId, taskId) {
+    const q = state.quests.find(q => q.id === questId);
+    if (!q) return;
+    const t = q.tasks.find(t => t.id === taskId);
+    if (!t) return;
+    const idx = q.tasks.indexOf(t);
+    q.tasks.splice(idx + 1, 0, { id: state.nextId++, name: t.name, xp: t.xp, done: false });
+    save();
+    renderQuests();
+  }
+
+  function editTaskName(questId, taskId) {
+    const q = state.quests.find(q => q.id === questId);
+    if (!q) return;
+    const t = q.tasks.find(t => t.id === taskId);
+    if (!t) return;
+    const el = document.getElementById('task-name-' + taskId);
+    if (!el) return;
+    const input = document.createElement('input');
+    input.value = t.name;
+    input.style.cssText = 'font-family:inherit;font-size:14px;font-weight:600;color:var(--text);border:1.5px solid var(--lilac-dark);border-radius:8px;padding:2px 8px;outline:none;width:100%;background:var(--body-bg);';
+    el.replaceWith(input);
+    input.focus();
+    input.select();
+    const commit = () => {
+      const newName = input.value.trim();
+      if (newName) t.name = newName;
+      save();
+      renderQuests();
+    };
+    input.addEventListener('blur', commit);
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); input.blur(); }
+      if (e.key === 'Escape') { input.value = t.name; input.blur(); }
+    });
+  }
+
+  function updateTaskXp(questId, taskId, newXp) {
+    const q = state.quests.find(q => q.id === questId);
+    if (!q) return;
+    const t = q.tasks.find(t => t.id === taskId);
+    if (!t) return;
+    const parsed = parseInt(newXp);
+    if (isNaN(parsed) || parsed < 1) return;
+    // If task is done, adjust banked XP
+    if (t.done) {
+      state.xp = Math.max(0, state.xp - t.xp + parsed);
+      updateXpDisplay();
+    }
+    t.xp = parsed;
+    save();
+  }
+
+  function renderQuests() {
+    const list = document.getElementById('quest-list');
+    const empty = document.getElementById('quest-empty');
+    if (!state.quests.length) {
+      list.innerHTML = '';
+      empty.style.display = 'block';
+      return;
+    }
+    empty.style.display = 'none';
+    const grandTotal = state.quests.reduce((sum, q) =>
+      sum + q.tasks.reduce((s, t) => s + timerElapsed(t.id), 0), 0);
+    const totalEl = document.getElementById('quest-total-time');
+    if (grandTotal > 0) {
+      totalEl.style.display = 'block';
+      totalEl.textContent = `⏱ Total time across all quests: ${formatTimer(grandTotal)}`;
+    } else {
+      totalEl.style.display = 'none';
+    }
+
+    list.innerHTML = state.quests.map(q => {
+      const done = q.tasks.filter(t => t.done).length;
+      const total = q.tasks.length;      const pct = total ? Math.round((done / total) * 100) : 0;
+      const tasks = q.tasks.map(t => {
+        const elapsed = timerElapsed(t.id);
+        const running = timerRunning(t.id);
+        return `
+        <div class="task-item ${t.done ? 'done' : ''}" draggable="true"
+          ondragstart="dragTaskStart(event, ${q.id}, ${t.id})"
+          ondragover="dragTaskOver(event)"
+          ondrop="dragTaskDrop(event, ${q.id}, ${t.id})"
+          ondragend="dragTaskEnd(event)"
+          ondragleave="dragTaskLeave(event)">
+          <span class="drag-handle" title="Drag to reorder">⠿</span>
+          <div class="task-check" onclick="toggleTask(${q.id}, ${t.id})">
+            <span class="task-check-inner">✓</span>
+          </div>
+          <div class="task-name" id="task-name-${t.id}" onclick="toggleTask(${q.id}, ${t.id})">${escHtml(t.name)}</div>
+          <button class="quest-delete" style="font-size:12px;" onclick="event.stopPropagation(); duplicateTask(${q.id}, ${t.id})" title="Duplicate task">⧉</button>
+          <button class="quest-delete" style="font-size:12px;" onclick="event.stopPropagation(); editTaskName(${q.id}, ${t.id})" title="Edit task name">✏️</button>
+          <div class="task-meta">
+            <div class="task-xp-edit">
+              ⭐ <input class="xp-edit-input" type="number" value="${t.xp}" min="1" max="999"
+                onchange="updateTaskXp(${q.id}, ${t.id}, this.value)"
+                onclick="event.stopPropagation()"
+                title="Edit XP">
+            </div>
+            <div class="task-timer ${running ? 'running' : ''}" id="timer-wrap-${t.id}">
+              <button class="timer-btn ${running ? 'running' : ''}" id="timer-btn-${t.id}" onclick="event.stopPropagation(); toggleTimer(${q.id}, ${t.id})" title="${running ? 'Pause' : 'Start'} timer">
+                ${running ? '⏸' : '▶'}
+              </button>
+              <span id="timer-display-${t.id}">${formatTimer(elapsed)}</span>
+              ${elapsed > 0 ? `<button class="timer-btn" onclick="event.stopPropagation(); resetTimer(${q.id}, ${t.id})" title="Reset timer">↺</button>` : ''}
+            </div>
+          </div>
+          <button class="backlog-move-btn" style="font-size:11px; padding:4px 9px;" onclick="event.stopPropagation(); moveTaskToBacklog(${q.id}, ${t.id})" title="Move to backlog">→ Backlog</button>
+          <button class="quest-delete" style="font-size:13px;" onclick="event.stopPropagation(); deleteTask(${q.id}, ${t.id})">🗑</button>
+        </div>
+        `;
+      }).join('');
+      return `
+        <div class="quest-card ${q.open ? 'open' : ''}" draggable="true"
+          ondragstart="dragQuestStart(event, ${q.id})"
+          ondragover="dragQuestOver(event)"
+          ondrop="dragQuestDrop(event, ${q.id})"
+          ondragend="dragQuestEnd(event)"
+          ondragleave="dragQuestLeave(event)">
+          <div class="quest-header" onclick="toggleQuestOpen(${q.id})">
+            <div class="quest-header-left">
+              <span class="drag-handle" onclick="event.stopPropagation()" title="Drag to reorder">⠿</span>
+              <span class="expand-icon">▶</span>
+              <span class="quest-name" id="quest-name-${q.id}">${escHtml(q.name)}</span>
+              <span class="quest-progress-pill">${done}/${total}</span>
+            </div>
+            <button class="quest-archive-btn" title="Edit quest name" onclick="event.stopPropagation(); editQuestName(${q.id})">✏️</button>
+            <button class="quest-archive-btn" title="Save as template" onclick="event.stopPropagation(); saveAsTemplate(${q.id})">📋</button>
+            <button class="quest-delete" onclick="event.stopPropagation(); deleteQuest(${q.id})">🗑</button>
+            <button class="quest-archive-btn" title="Archive quest" onclick="event.stopPropagation(); archiveQuest(${q.id})">📦</button>
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-fill" style="width:${pct}%"></div>
+          </div>
+          <div class="task-list">
+            ${tasks}
+            <div style="margin-top:10px; display:flex; align-items:center; justify-content:space-between;">
+              <button class="btn-outline" onclick="openAddTaskModal(${q.id})">+ Add task</button>
+              ${(() => {
+                const totalSecs = q.tasks.reduce((sum, t) => sum + timerElapsed(t.id), 0);
+                return totalSecs > 0
+                  ? `<span style="font-size:12px; color:var(--text-soft); font-weight:700;">⏱ Total time: ${formatTimer(totalSecs)}</span>`
+                  : '';
+              })()}
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // ========== 12 WEEK YEAR ==========
+  let twyViewWeek = 1; // 1-indexed week currently viewed
+  let selectedHabitColor = '#a889e6';
+
+  function twyInit() {
+    if (!state.habits) state.habits = [];
+    if (!state.habitLogs) state.habitLogs = {};
+  }
+
+  function twyGetWeekStart(weekNum) {
+    const [y, m, d] = TWY_START.slice(0, 10).split('-').map(Number);
+    const start = new Date(y, m - 1, d); // local midnight
+    start.setDate(start.getDate() + (weekNum - 1) * 7);
+    return start;
+  }
+
+  function twyWeekKey(weekNum) {
+    return 'w' + weekNum;
+  }
+
+  function twyHabitDayKey(habitId, weekNum, dayIndex) {
+    return `h${habitId}_w${weekNum}_d${dayIndex}`;
+  }
+
+  function twyCurrentWeekNum() {
+    const [y, m, d] = TWY_START.slice(0, 10).split('-').map(Number);
+    const start = new Date(y, m - 1, d);
+    const now = new Date();
+    const nowMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const diff = Math.floor((nowMidnight - start) / (7 * 24 * 3600 * 1000));
+    return Math.min(12, Math.max(1, diff + 1));
+  }
+
+  function twyFormatDate(d) {
+    return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+  }
+
+  function openNewHabitModal() {
+    document.getElementById('habit-name-input').value = '';
+    document.getElementById('habit-freq-slider').value = 3;
+    document.getElementById('habit-freq-val').textContent = '3x';
+    document.getElementById('habit-xp-input').value = 15;
+    selectedHabitColor = '#a889e6';
+    document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active'));
+    document.querySelector('.color-swatch[data-color="#a889e6"]').classList.add('active');
+    openModal('modal-habit');
+    setTimeout(() => document.getElementById('habit-name-input').focus(), 100);
+  }
+
+  function pickHabitColor(el) {
+    document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active'));
+    el.classList.add('active');
+    selectedHabitColor = el.dataset.color;
+  }
+
+  function addHabit() {
+    const name = document.getElementById('habit-name-input').value.trim();
+    if (!name) { alert('Name your habit!'); return; }
+    const freq = parseInt(document.getElementById('habit-freq-slider').value) || 3;
+    const xp = parseInt(document.getElementById('habit-xp-input').value) || 15;
+    state.habits.push({ id: state.nextId++, name, freq, xp, color: selectedHabitColor });
+    save();
+    closeModal('modal-habit');
+    renderTwy();
+  }
+
+  function deleteHabit(id) {
+    state.habits = state.habits.filter(h => h.id !== id);
+    save();
+    renderTwy();
+  }
+
+  function toggleHabitCheck(habitId, weekNum, slotIndex) {
+    const key = twyHabitDayKey(habitId, weekNum, slotIndex);
+    const habit = state.habits.find(h => h.id === habitId);
+    if (!habit) return;
+    if (state.habitLogs[key]) {
+      delete state.habitLogs[key];
+      state.xp = Math.max(0, state.xp - habit.xp);
+    } else {
+      state.habitLogs[key] = true;
+      state.xp += habit.xp;
+      state.totalXpEarned = (state.totalXpEarned || 0) + habit.xp;
+      showXpToast('+' + habit.xp + ' XP!');
+    }
+    save();
+    renderTwy();
+    updateXpDisplay();
+  }
+
+  function twyGoToCurrent() {
+    twyViewWeek = twyCurrentWeekNum();
+    renderTwy();
+  }
+
+  function twyChangeWeek(delta) {
+    twyViewWeek = Math.min(12, Math.max(1, twyViewWeek + delta));
+    renderTwy();
+  }
+
+  function renderTwy() {
+    twyInit();
+    const curWeek = twyCurrentWeekNum();
+
+    // Header dates
+    const weekStart = twyGetWeekStart(twyViewWeek);
+    const weekEnd = new Date(weekStart);
+    weekEnd.setDate(weekStart.getDate() + 6);
+    document.getElementById('twy-current-week-label').textContent = `Week ${twyViewWeek} of 12${twyViewWeek < curWeek ? ' · past' : twyViewWeek === curWeek ? ' · current' : ''}`;
+    document.getElementById('twy-current-week-dates').textContent = `${twyFormatDate(weekStart)} – ${twyFormatDate(weekEnd)}`;
+
+    // Range label
+    const rangeEnd = twyGetWeekStart(13);
+    rangeEnd.setDate(rangeEnd.getDate() - 1);
+    document.getElementById('twy-range-label').textContent =
+      `${twyFormatDate(new Date(state.twyStartDate))} → ${twyFormatDate(rangeEnd)}`;
+
+    // Habits list
+    const list = document.getElementById('twy-habits-list');
+    const empty = document.getElementById('twy-habits-empty');
+    if (!state.habits.length) {
+      list.innerHTML = '';
+      empty.style.display = 'block';
+    } else {
+      empty.style.display = 'none';
+      list.innerHTML = state.habits.map(h => {
+        const checks = Array.from({ length: h.freq }, (_, i) => {
+          const key = twyHabitDayKey(h.id, twyViewWeek, i);
+          const done = !!state.habitLogs[key];
+          return `<button class="habit-check-btn ${done ? 'checked' : ''}"
+            style="${done ? `background:${h.color};border-color:${h.color};` : ''}"
+            onclick="toggleHabitCheck(${h.id}, ${twyViewWeek}, ${i})">${done ? '✓' : ''}</button>`;
+        }).join('');
+        const doneCount = Array.from({ length: h.freq }, (_, i) =>
+          !!state.habitLogs[twyHabitDayKey(h.id, twyViewWeek, i)]).filter(Boolean).length;
+        return `
+          <div class="habit-row">
+            <div class="habit-color-dot" style="background:${h.color};"></div>
+            <div class="habit-name-col">
+              <div class="habit-name-text">${escHtml(h.name)}</div>
+              <div class="habit-freq-text">${doneCount}/${h.freq}x this week · ⭐ ${h.xp} XP each</div>
+            </div>
+            <div class="habit-checks">${checks}</div>
+            <button class="habit-delete-btn" onclick="deleteHabit(${h.id})">🗑</button>
+          </div>`;
+      }).join('');
+    }
+
+    // Overview grid
+    const overview = document.getElementById('twy-overview');
+    if (!state.habits.length) {
+      overview.innerHTML = '';
+    } else {
+    overview.innerHTML = state.habits.map(h => {
+      const cells = Array.from({ length: 12 }, (_, wi) => {
+        const wn = wi + 1;
+        const total = h.freq;
+        const done = Array.from({ length: total }, (_, i) =>
+          !!state.habitLogs[twyHabitDayKey(h.id, wn, i)]).filter(Boolean).length;
+        const pct = total ? done / total : 0;
+        const isCurrent = wn === twyViewWeek;
+        const isFuture = wn > curWeek;
+        let bg, opacity;
+        if (isFuture) {
+          bg = '#e8dff8'; opacity = '0.4';
+        } else if (pct === 0) {
+          bg = '#f0e8fc'; opacity = '0.7';
+        } else if (pct < 0.5) {
+          bg = h.color; opacity = '0.4';
+        } else if (pct < 1) {
+          bg = h.color; opacity = '0.7';
+        } else {
+          bg = h.color; opacity = '1';
+        }
+        return `<div class="overview-week-cell"
+          style="background:${bg};opacity:${opacity};outline:${isCurrent ? '2px solid ' + h.color : 'none'};outline-offset:1px;"
+          title="Week ${wn}: ${done}/${total}"></div>`;
+      }).join('');
+      return `
+        <div class="overview-habit-row">
+          <div class="overview-habit-name">
+            <div class="habit-color-dot" style="background:${h.color};width:8px;height:8px;"></div>
+            ${escHtml(h.name)}
+          </div>
+          <div class="overview-weeks-grid">${cells}</div>
+          <div class="overview-weeks-grid" style="margin-top:2px;">
+            ${Array.from({length:12},(_,i)=>`<div class="overview-week-cell-label">W${i+1}</div>`).join('')}
+          </div>
+        </div>`;
+    }).join('');
+    } // end else
+    renderWater();
+  }
+
+  // ========== REWARDS ==========
+  function addReward() {
+    const name = document.getElementById('reward-name-input').value.trim();
+    if (!name) { alert('Name your reward!'); return; }
+    const emoji = document.getElementById('reward-emoji-input').value.trim() || '🎁';
+    const cost = parseInt(document.getElementById('reward-cost-input').value) || 100;
+    state.rewards.push({ id: state.nextId++, name, emoji, cost });
+    save();
+    closeModal('modal-reward');
+    renderRewards();
+  }
+
+  let pendingRedeemId = null;
+
+  function redeemReward(id) {
+    const r = state.rewards.find(r => r.id === id);
+    if (!r) return;
+    if (state.xp < r.cost) { showXpToast('Not enough XP yet! ⭐'); return; }
+    pendingRedeemId = id;
+    document.getElementById('redeem-modal-emoji').textContent = r.emoji;
+    document.getElementById('redeem-modal-name').textContent = r.name;
+    document.getElementById('redeem-modal-cost').textContent = r.cost + ' XP';
+    openModal('modal-redeem');
+  }
+
+  function confirmRedeem() {
+    const r = state.rewards.find(r => r.id === pendingRedeemId);
+    if (!r) { closeModal('modal-redeem'); return; }
+    if (state.xp < r.cost) { closeModal('modal-redeem'); return; }
+    state.xp -= r.cost;
+    if (!state.redeemedRewards) state.redeemedRewards = [];
+    state.redeemedRewards.unshift({
+      ...r,
+      redeemedOn: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+    });
+    pendingRedeemId = null;
+    save();
+    closeModal('modal-redeem');
+    showXpToast('Redeemed! 🎉');
+    updateXpDisplay();
+    renderRewards();
+  }
+
+  function deleteReward(id) {
+    state.rewards = state.rewards.filter(r => r.id !== id);
+    save();
+    renderRewards();
+  }
+
+  function renderRewards() {
+    const grid = document.getElementById('rewards-grid');
+    const empty = document.getElementById('rewards-empty');
+    if (!state.rewards.length) {
+      grid.innerHTML = '';
+      empty.style.display = 'block';
+      return;
+    }
+    empty.style.display = 'none';
+    grid.innerHTML = state.rewards.map(r => {
+      const canAfford = state.xp >= r.cost;
+      return `
+      <div class="reward-card">
+        <div style="display:flex;justify-content:flex-end;margin-bottom:4px;">
+          <button class="quest-delete" style="font-size:13px;" onclick="deleteReward(${r.id})">🗑</button>
+        </div>
+        <div class="reward-emoji">${r.emoji}</div>
+        <div class="reward-name">${escHtml(r.name)}</div>
+        <div class="reward-cost">⭐ ${r.cost} XP</div>
+        <button class="reward-redeem-btn" onclick="redeemReward(${r.id})" ${canAfford ? '' : 'disabled'}>
+          ${canAfford ? 'Redeem! 🎉' : `Need ${r.cost - state.xp} more XP`}
+        </button>
+      </div>`;
+    }).join('');
+    renderRedeemed();
+  }
+
+  function renderRedeemed() {
+    const section = document.getElementById('redeemed-section');
+    const list = document.getElementById('redeemed-list');
+    const redeemed = state.redeemedRewards || [];
+    if (!redeemed.length) { section.style.display = 'none'; return; }
+    section.style.display = 'block';
+    list.innerHTML = redeemed.map(r => `
+      <div class="learning-item">
+        <span style="font-size:20px;">${r.emoji}</span>
+        <span class="learning-title">${escHtml(r.name)}</span>
+        <span class="learning-date">${r.redeemedOn}</span>
+        <span style="font-size:11px;font-weight:800;color:var(--purple);">-${r.cost} XP</span>
+      </div>
+    `).join('');
+  }
+
+  // ========== LEVELING ==========
+  function logLearning() {
+    const title = document.getElementById('learning-title-input').value.trim();
+    if (!title) { alert('What did you learn from?'); return; }
+    const type = document.getElementById('learning-type-input').value;
+    const xp = parseInt(document.getElementById('learning-xp-input').value) || 50;
+    state.learningLog.unshift({
+      id: state.nextId++,
+      title,
+      type,
+      xp,
+      date: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })
+    });
+    state.learningXp += xp;
+    state.totalXpEarned = (state.totalXpEarned || 0) + xp;
+    showXpToast('+' + xp + ' Learning XP!');
+    save();
+    closeModal('modal-learning');
+    renderLearning();
+    updateXpDisplay();
+  }
+
+  function getLevelInfo(lxp) {
+    let cumulative = 0;
+    for (let i = 0; i < LEVEL_TIERS.length; i++) {
+      const tier = LEVEL_TIERS[i];
+      if (i === LEVEL_TIERS.length - 1 || lxp < cumulative + tier.xpNeeded) {
+        const xpInLevel = lxp - cumulative;
+        const pct = tier.xpNeeded === Infinity ? 100 : Math.min(100, Math.round((xpInLevel / tier.xpNeeded) * 100));
+        return { ...tier, xpInLevel, pct, cumulative };
+      }
+      cumulative += tier.xpNeeded;
+    }
+    return LEVEL_TIERS[LEVEL_TIERS.length - 1];
+  }
+
+  function deleteLearning(id) {
+    const entry = state.learningLog.find(l => l.id === id);
+    if (!entry) return;
+    state.learningXp = Math.max(0, state.learningXp - entry.xp);
+    state.learningLog = state.learningLog.filter(l => l.id !== id);
+    save();
+    renderLearning();
+    updateXpDisplay();
+  }
+
+  function renderLearning() {
+    const totalEarned = (state.totalXpEarned || 0) + state.learningXp;
+    const info = getLevelInfo(totalEarned);
+    document.getElementById('char-avatar').textContent = info.avatar;
+    document.getElementById('char-name').textContent = info.name;
+    document.getElementById('char-level-tag').textContent = `Level ${info.level} · ${totalEarned} total XP earned`;
+    document.getElementById('lvl-bar-fill').style.width = info.pct + '%';
+    const next = LEVEL_TIERS[info.level] || null;
+    document.getElementById('lvl-bar-label').textContent = next
+      ? `${info.xpInLevel} / ${info.xpNeeded} XP to Level ${info.level + 1}`
+      : 'Max level! Legendary Founder 🌟';
+
+    const list = document.getElementById('learning-list');
+    const empty = document.getElementById('learning-empty');
+    if (!state.learningLog.length) {
+      list.innerHTML = '';
+      empty.style.display = 'block';
+      return;
+    }
+    empty.style.display = 'none';
+    const typeMap = { book: 'badge-book', video: 'badge-video', course: 'badge-course', podcast: 'badge-podcast' };
+    const labelMap = { book: '📚 Book', video: '🎥 Video', course: '🎓 Course', podcast: '🎙 Podcast' };
+    list.innerHTML = state.learningLog.map(l => `
+      <div class="learning-item">
+        <span class="learning-type-badge ${typeMap[l.type] || 'badge-podcast'}">${labelMap[l.type] || l.type}</span>
+        <span class="learning-title">${escHtml(l.title)}</span>
+        <span class="learning-date">${l.date}</span>
+        <span class="learning-xp">+${l.xp} XP</span>
+        <button class="habit-delete-btn" onclick="deleteLearning(${l.id})">🗑</button>
+      </div>
+    `).join('');
+  }
+
+  // ========== XP ==========
+  function updateXpDisplay() {
+    const totalEarned = (state.totalXpEarned || 0) + state.learningXp;
+    document.getElementById('xp-display').textContent = state.xp;
+    document.getElementById('xp-total-display').textContent = totalEarned;
+    const info = getLevelInfo(totalEarned);
+    document.getElementById('level-display').textContent = 'Lv ' + info.level;
+    renderRewards();
+  }
+
+  let toastTimeout;
+  function showXpToast(msg) {
+    const toast = document.getElementById('xp-toast');
+    document.getElementById('xp-toast-text').textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => toast.classList.remove('show'), 2200);
+  }
+
+  // ========== UTILS ==========
+  function escHtml(s) {
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  // ========== INIT ==========
+  load();
+  if (!state.archivedQuests) state.archivedQuests = [];
+  if (!state.habits) state.habits = [];
+  if (!state.habitLogs) state.habitLogs = {};
+  if (!state.redeemedRewards) state.redeemedRewards = [];
+  if (!state.timers) state.timers = {};
+  if (!state.backlog) state.backlog = [];
+  if (!state.templates) state.templates = [];
+  if (!state.totalXpEarned) {
+    // Reconstruct from existing data
+    let earned = 0;
+    // Completed tasks in active quests
+    state.quests.forEach(q => q.tasks.forEach(t => { if (t.done) earned += t.xp; }));
+    // Completed tasks in archived quests
+    (state.archivedQuests || []).forEach(q => q.tasks.forEach(t => { if (t.done) earned += t.xp; }));
+    // Habit completions
+    Object.keys(state.habitLogs || {}).forEach(key => {
+      if (state.habitLogs[key]) {
+        const habitId = parseInt(key.split('_')[0].replace('h',''));
+        const habit = (state.habits || []).find(h => h.id === habitId);
+        if (habit) earned += habit.xp;
+      }
+    });
+    // Learning log
+    (state.learningLog || []).forEach(l => earned += l.xp);
+    state.totalXpEarned = earned;
+    save();
+  }
+  // Force 12 Week Year to start on May 11 2026
+  const TWY_START = '2026-05-11T00:00:00.000Z';
+  state.twyStartDate = TWY_START;
+  save();
+  twyViewWeek = twyCurrentWeekNum();
+
+  // Seed default rewards if none
+  if (!state.rewards.length) {
+    state.rewards = [
+      { id: state.nextId++, name: 'Netflix binge session', emoji: '🍿', cost: 100 },
+      { id: state.nextId++, name: 'Fancy coffee treat', emoji: '☕', cost: 50 },
+      { id: state.nextId++, name: 'New Canva template splurge', emoji: '🎨', cost: 200 },
+      { id: state.nextId++, name: 'Afternoon off — no guilt!', emoji: '🌸', cost: 300 },
+    ];
+    save();
+  }
+
+  renderQuests();
+  renderTemplates();
+  renderBacklog();
+  renderRewards();
+  renderLearning();
+  renderArchive();
+  renderTwy();
+  renderWater();
+  updateXpDisplay();
+</script>
+</body>
+</html>
