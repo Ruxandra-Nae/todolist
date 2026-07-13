@@ -1067,7 +1067,10 @@
         <div class="section-title">🗓 12 Week Year</div>
         <div id="twy-range-label" style="font-size:12px;color:var(--text-soft);margin-top:2px;font-weight:600;"></div>
       </div>
-      <button class="btn-pink" onclick="openNewHabitModal()">+ Add Habit</button>
+      <div style="display:flex;gap:8px;">
+        <button class="btn-outline" onclick="openNewCycleModal()">🔄 New Cycle</button>
+        <button class="btn-pink" onclick="openNewHabitModal()">+ Add Habit</button>
+      </div>
     </div>
 
     <!-- Current week panel -->
@@ -1136,6 +1139,12 @@
           <div style="display:grid; grid-template-columns: repeat(12,1fr); gap:3px; margin-top:2px;" id="water-week-labels"></div>
         </div>
       </div>
+    </div>
+
+    <!-- PAST CYCLES -->
+    <div id="past-cycles-section" style="margin-top:24px; display:none;">
+      <div class="section-title" style="font-size:16px; margin-bottom:12px;">📅 Past Cycles</div>
+      <div id="past-cycles-list"></div>
     </div>
   </div>
 
@@ -1277,6 +1286,25 @@
     </div>
   </div>
 
+</div>
+
+<!-- New Cycle Modal -->
+<div class="modal-overlay" id="modal-new-cycle">
+  <div class="modal">
+    <div class="modal-title">🔄 Start a New 12-Week Cycle</div>
+    <p style="font-size:13px;color:var(--text-soft);margin-bottom:16px;line-height:1.6;">
+      Your current habit logs and water history will be archived so you can look back at them. Your habits carry over to the new cycle.
+    </p>
+    <label>New cycle start date</label>
+    <input type="date" id="new-cycle-date-input">
+    <div style="margin-top:12px; background:var(--lilac);border-radius:var(--radius-sm);padding:10px 12px;font-size:12px;color:var(--purple);font-weight:600;">
+      💡 Pick the Monday you want Week 1 to begin.
+    </div>
+    <div class="modal-actions">
+      <button class="btn-outline" onclick="closeModal('modal-new-cycle')">Cancel</button>
+      <button class="btn-purple" onclick="confirmNewCycle()">Start New Cycle 🚀</button>
+    </div>
+  </div>
 </div>
 
 <!-- Gist Setup Modal -->
@@ -1767,6 +1795,71 @@
     }).join('');
     labels.innerHTML = Array.from({ length: 12 }, (_, i) =>
       `<div style="font-size:9px;color:var(--text-soft);text-align:center;">W${i+1}</div>`).join('');
+  }
+
+  // ========== 12 WEEK YEAR CYCLES ==========
+  function openNewCycleModal() {
+    // Default to the day after current cycle ends
+    const end = twyGetWeekStart(13);
+    document.getElementById('new-cycle-date-input').value = localDateStr(end);
+    openModal('modal-new-cycle');
+  }
+
+  function confirmNewCycle() {
+    const dateVal = document.getElementById('new-cycle-date-input').value;
+    if (!dateVal) { alert('Please pick a start date.'); return; }
+    if (!state.pastCycles) state.pastCycles = [];
+
+    // Archive current cycle
+    state.pastCycles.unshift({
+      startDate: TWY_START,
+      habitLogs: { ...state.habitLogs },
+      waterLogs: { ...(state.water?.logs || {}) },
+      habits: state.habits.map(h => ({ ...h })),
+      label: `${twyFormatDate(new Date(twyGetWeekStart(1)))} – ${twyFormatDate(twyGetWeekStart(13))}`
+    });
+
+    // Reset for new cycle
+    state.habitLogs = {};
+    if (state.water) state.water.logs = {};
+    twyViewWeek = 1;
+
+    // Update the hardcoded start — store in state so it persists
+    state.twyCustomStart = dateVal;
+    save();
+    closeModal('modal-new-cycle');
+    renderTwy();
+    renderWater();
+    renderPastCycles();
+    showXpToast('New cycle started! 🚀');
+  }
+
+  function renderPastCycles() {
+    const section = document.getElementById('past-cycles-section');
+    const list = document.getElementById('past-cycles-list');
+    const cycles = state.pastCycles || [];
+    if (!cycles.length) { section.style.display = 'none'; return; }
+    section.style.display = 'block';
+    list.innerHTML = cycles.map((c, i) => {
+      const habitCount = (c.habits || []).length;
+      const daysHit = Object.values(c.habitLogs || {}).filter(Boolean).length;
+      const waterDays = Object.values(c.waterLogs || {}).filter(v => v >= 1).length;
+      return `
+        <div style="background:var(--card-bg);border:1.5px solid var(--border);border-radius:var(--radius);padding:14px 16px;margin-bottom:10px;box-shadow:var(--shadow);">
+          <div style="font-family:'Fredoka One',cursive;font-size:15px;color:var(--text);margin-bottom:6px;">Cycle ${cycles.length - i} · ${c.label}</div>
+          <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--text-soft);font-weight:600;">
+            <span>🎯 ${habitCount} habit${habitCount !== 1 ? 's' : ''}</span>
+            <span>✅ ${daysHit} completions</span>
+            <span>💧 ${waterDays} days hydrated</span>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  // Override twyGetWeekStart and twyCurrentWeekNum to respect twyCustomStart
+  function twyEffectiveStart() {
+    if (state.twyCustomStart) return state.twyCustomStart;
+    return TWY_START;
   }
 
   // ========== GITHUB GIST SYNC ==========
@@ -2413,14 +2506,15 @@
   }
 
   function twyGetWeekStart(weekNum) {
-    const [y, m, d] = TWY_START.slice(0, 10).split('-').map(Number);
-    const start = new Date(y, m - 1, d); // local midnight
+    const s = (state.twyCustomStart || TWY_START);
+    const [y, m, d] = s.slice(0, 10).split("-").map(Number);
+    const start = new Date(y, m - 1, d);
     start.setDate(start.getDate() + (weekNum - 1) * 7);
     return start;
   }
 
   function twyWeekKey(weekNum) {
-    return 'w' + weekNum;
+    return "w" + weekNum;
   }
 
   function twyHabitDayKey(habitId, weekNum, dayIndex) {
@@ -2428,7 +2522,8 @@
   }
 
   function twyCurrentWeekNum() {
-    const [y, m, d] = TWY_START.slice(0, 10).split('-').map(Number);
+    const s = (state.twyCustomStart || TWY_START);
+    const [y, m, d] = s.slice(0, 10).split("-").map(Number);
     const start = new Date(y, m - 1, d);
     const now = new Date();
     const nowMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -2801,6 +2896,7 @@
   if (!state.timers) state.timers = {};
   if (!state.backlog) state.backlog = [];
   if (!state.templates) state.templates = [];
+  if (!state.pastCycles) state.pastCycles = [];
   if (!state.totalXpEarned) {
     // Reconstruct from existing data
     let earned = 0;
@@ -2846,6 +2942,7 @@
   renderArchive();
   renderTwy();
   renderWater();
+  renderPastCycles();
   updateXpDisplay();
 </script>
 </body>
